@@ -1,0 +1,4434 @@
+<!DOCTYPE html>
+<html lang="uz" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEN PHARMA — Online Apteka</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-light: #ccfbf1;
+            --primary-gradient: linear-gradient(135deg, #0d9488, #14b8a6);
+            --bg: #f0fdfa;
+            --surface: #ffffff;
+            --surface2: #f8fafc;
+            --text: #0f172a;
+            --text2: #475569;
+            --text3: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 4px 24px rgba(13, 148, 136, 0.10);
+            --shadow-hover: 0 12px 40px rgba(13, 148, 136, 0.20);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #334155;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #64748b;
+            --border: #334155;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ===== BASE ===== */
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes typing {
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .animate-slide-down {
+            animation: slideDown 0.3s ease forwards;
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 0 24px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-scrolled {
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo i {
+            -webkit-text-fill-color: var(--primary);
+            font-size: 26px;
+        }
+
+        .nav-link {
+            color: var(--text2);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .nav-btn {
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .badge.show {
+            display: flex;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            z-index: 999;
+            flex-direction: column;
+            gap: 4px;
+            animation: slideDown 0.3s ease;
+            max-height: calc(100vh - 68px);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu .nav-link {
+            padding: 10px 12px;
+            width: 100%;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 220px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 16px 10px;
+            position: sticky;
+            top: 68px;
+            height: calc(100vh - 68px);
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text3);
+            padding: 8px 12px 4px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text2);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .sidebar-item:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .sidebar-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow: hidden;
+            min-height: calc(100vh - 68px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: var(--primary-gradient);
+            border-radius: var(--radius);
+            padding: 40px 44px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '💊';
+            position: absolute;
+            right: 40px;
+            bottom: -20px;
+            font-size: 140px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            opacity: 0.85;
+            font-size: 15px;
+            margin-bottom: 18px;
+            max-width: 500px;
+        }
+
+        .hero-search {
+            display: flex;
+            gap: 10px;
+            max-width: 480px;
+        }
+
+        .hero-search input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            transition: var(--transition);
+        }
+
+        .hero-search input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+            transform: scale(1.01);
+        }
+
+        .hero-search button {
+            background: #fff;
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero-search button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .see-all {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        .see-all:hover {
+            background: var(--primary-light);
+        }
+
+        /* ===== DRUG GRID ===== */
+        .drug-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .drug-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .drug-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .drug-card .drug-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            background: var(--surface2);
+            margin-bottom: 10px;
+        }
+
+        .drug-card .drug-emoji {
+            font-size: 48px;
+            display: block;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .drug-card .drug-name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .drug-card .drug-category {
+            font-size: 11px;
+            color: var(--text3);
+            margin-bottom: 6px;
+        }
+
+        .drug-card .drug-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .drug-card .drug-old-price {
+            font-size: 12px;
+            color: var(--text3);
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        .drug-card .drug-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .drug-card .drug-rating {
+            font-size: 12px;
+            color: var(--text3);
+        }
+
+        .drug-card .drug-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .drug-card .fav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .drug-card .fav-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .drug-card .fav-btn.active {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .drug-card .add-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-gradient);
+            color: #fff;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .drug-card .add-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .drug-card .in-cart-badge {
+            text-align: center;
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .drug-card .discount-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .drug-card .rx-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fce8e8;
+            color: #991b1b;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* ===== SEARCH RESULTS ===== */
+        .search-results {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .search-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .search-result:hover {
+            background: var(--surface2);
+        }
+
+        .search-result:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== DETAIL PAGE ===== */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
+        }
+
+        .detail-image {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            text-align: center;
+            height: fit-content;
+        }
+
+        .detail-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+        }
+
+        .detail-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .detail-brand {
+            color: var(--text2);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .detail-rating .stars {
+            color: #f59e0b;
+            font-size: 16px;
+        }
+
+        .detail-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .detail-old-price {
+            font-size: 14px;
+            color: var(--text3);
+            text-decoration: line-through;
+            margin-bottom: 14px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .qty-selector {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 40px;
+            background: var(--surface2);
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .qty-value {
+            width: 44px;
+            height: 40px;
+            background: var(--surface);
+            border: none;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0 20px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+        }
+
+        .detail-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+            gap: 4px;
+        }
+
+        .detail-tab {
+            padding: 10px 16px;
+            border: none;
+            background: none;
+            font-size: 13px;
+            color: var(--text2);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            margin-bottom: -1px;
+            font-weight: 500;
+        }
+
+        .detail-tab:hover {
+            color: var(--text);
+        }
+
+        .detail-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .detail-info {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.8;
+        }
+
+        .detail-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .detail-info td {
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-info td:first-child {
+            color: var(--text3);
+            width: 40%;
+        }
+
+        .detail-info td:last-child {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ===== CART ===== */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            border-color: var(--primary);
+        }
+
+        .cart-item .item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+            background: var(--surface2);
+        }
+
+        .cart-item .item-emoji {
+            font-size: 32px;
+            flex-shrink: 0;
+            width: 50px;
+            text-align: center;
+        }
+
+        .cart-item .item-info {
+            flex: 1;
+        }
+
+        .cart-item .item-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cart-item .item-sub {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        .cart-item .item-qty {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .cart-item .item-qty button {
+            width: 28px;
+            height: 28px;
+            background: var(--surface2);
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .cart-item .item-qty button:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .cart-item .item-qty span {
+            width: 34px;
+            height: 28px;
+            background: var(--surface);
+            border: none;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+
+        .cart-item .item-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .cart-item .remove-btn {
+            background: none;
+            border: none;
+            color: var(--text3);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 4px;
+        }
+
+        .cart-item .remove-btn:hover {
+            color: #ef4444;
+        }
+
+        .summary-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            position: sticky;
+            top: 80px;
+        }
+
+        .summary-box .summary-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text2);
+            margin-bottom: 8px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 700;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+
+        .promo-input {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .promo-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .promo-input input:focus {
+            border-color: var(--primary);
+        }
+
+        .promo-input button {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .promo-input button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+        }
+
+        /* ===== CHECKOUT ===== */
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .form-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+
+        .form-section .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            color: var(--text2);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 80px;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text2);
+            transition: var(--transition);
+            background: var(--surface);
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary);
+        }
+
+        .radio-option.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+        }
+
+        /* ===== PROMO ===== */
+        .promo-hero {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: var(--radius);
+            padding: 30px 36px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .promo-hero .promo-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .promo-hero .promo-sub {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .promo-hero .promo-big {
+            font-size: 48px;
+            font-weight: 900;
+            opacity: 0.9;
+        }
+
+        .timer {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .timer-block {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 6px 12px;
+            text-align: center;
+            min-width: 44px;
+        }
+
+        .timer-block .num {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .timer-block .label {
+            font-size: 9px;
+            opacity: 0.8;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .promo-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .promo-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .promo-card .promo-card-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .promo-card .promo-card-sub {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .promo-card .promo-card-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ===== BLOG ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .blog-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .blog-card .blog-image {
+            height: 140px;
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+        }
+
+        .blog-card .blog-body {
+            padding: 14px 16px;
+        }
+
+        .blog-card .blog-tag {
+            font-size: 10px;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .blog-card .blog-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .blog-card .blog-excerpt {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .blog-card .blog-meta {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        /* ===== CHAT ===== */
+        .chat-layout {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 16px;
+        }
+
+        .chat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 480px;
+        }
+
+        .chat-header {
+            background: var(--primary-gradient);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+        }
+
+        .chat-header .chat-avatar {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .chat-header .chat-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .chat-header .chat-status {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--bg);
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            word-break: break-word;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-message.bot {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-radius: 12px 12px 12px 4px;
+        }
+
+        .chat-message.user {
+            background: var(--primary-gradient);
+            color: #fff;
+            align-self: flex-end;
+            border-radius: 12px 12px 4px 12px;
+        }
+
+        .chat-message .msg-time {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.6;
+            display: block;
+        }
+
+        .chat-message.user .msg-time {
+            text-align: right;
+        }
+
+        .chat-quick {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .chat-quick button {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-quick button:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .chat-input-area {
+            padding: 10px 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            background: var(--surface);
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-input-area button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-gradient);
+            color: #fff;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-input-area button:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+        }
+
+        .chat-sidebar-card .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .chat-sidebar-card .card-text {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.8;
+        }
+
+        .tg-btn {
+            width: 100%;
+            background: #0088cc;
+            color: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 6px;
+        }
+
+        .tg-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== BRANCHES ===== */
+        .branch-map {
+            background: var(--surface2);
+            border-radius: var(--radius);
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--text2);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .branch-map .map-icon {
+            font-size: 48px;
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .branch-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            transition: var(--transition);
+        }
+
+        .branch-card:hover {
+            border-color: var(--primary);
+        }
+
+        .branch-card .branch-status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .branch-card .branch-status.open {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .branch-card .branch-status.closed {
+            background: #fce8e8;
+            color: #991b1b;
+        }
+
+        .branch-card .branch-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .branch-card .branch-info {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.8;
+        }
+
+        .branch-card .branch-map-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 6px;
+            border: 1px solid var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .branch-card .branch-map-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary);
+        }
+
+        .contact-card .contact-icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .contact-card .contact-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contact-card .contact-value {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.7;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-hero {
+            background: var(--primary-gradient);
+            border-radius: var(--radius);
+            padding: 40px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .about-hero h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .about-hero p {
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .value-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .value-card .value-icon {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .value-card .value-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .value-card .value-desc {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .team-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .team-card .team-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+        }
+
+        .team-card .team-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .team-card .team-role {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        /* ===== USER PANEL ===== */
+        .user-layout {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 18px;
+        }
+
+        .user-sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            height: fit-content;
+        }
+
+        .user-sidebar .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .user-sidebar .user-name {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .user-sidebar .user-email {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text3);
+            margin-bottom: 14px;
+        }
+
+        .user-sidebar .user-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            background: none;
+            color: var(--text2);
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .user-sidebar .user-menu-item:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .user-sidebar .user-menu-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .user-sidebar .user-menu-item i {
+            width: 18px;
+            font-size: 14px;
+        }
+
+        .user-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        /* ===== AUTH ===== */
+        .auth-wrapper {
+            max-width: 420px;
+            margin: 40px auto;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .auth-card .auth-icon {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 4px;
+        }
+
+        .auth-card .auth-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .auth-card .auth-sub {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text2);
+            margin-bottom: 20px;
+        }
+
+        .auth-card .social-auth {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .auth-card .social-auth button {
+            padding: 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--text);
+        }
+
+        .auth-card .social-auth button:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .auth-card .divider {
+            text-align: center;
+            color: var(--text3);
+            font-size: 12px;
+            margin: 12px 0;
+            position: relative;
+        }
+
+        .auth-card .divider::before,
+        .auth-card .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .auth-card .divider::before {
+            left: 0;
+        }
+
+        .auth-card .divider::after {
+            right: 0;
+        }
+
+        .auth-card .auth-btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 4px;
+        }
+
+        .auth-card .auth-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+        }
+
+        .auth-card .auth-switch {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text2);
+            margin-top: 14px;
+        }
+
+        .auth-card .auth-switch button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* ===== ADMIN ===== */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .admin-stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            transition: var(--transition);
+        }
+
+        .admin-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-stat .admin-stat-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .admin-stat .admin-stat-number {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .admin-stat .admin-stat-label {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .admin-stat .admin-stat-change {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .admin-stat .admin-stat-change.up {
+            color: var(--primary);
+        }
+
+        .admin-stat .admin-stat-change.down {
+            color: #ef4444;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text2);
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .admin-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .admin-tab.active {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .admin-table {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .admin-table .table-header {
+            display: grid;
+            padding: 10px 16px;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-table .table-row {
+            display: grid;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            align-items: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .admin-table .table-row:hover {
+            background: var(--surface2);
+        }
+
+        .admin-table .table-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--primary);
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 56px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state .empty-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .empty-state .empty-desc {
+            font-size: 13px;
+            color: var(--text2);
+            margin-bottom: 16px;
+        }
+
+        .empty-state .empty-btn {
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .empty-state .empty-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .promo-grid {
+                grid-template-columns: 1fr;
+            }
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .user-layout {
+                grid-template-columns: 1fr;
+            }
+            .admin-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            .chat-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-toggle {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 24px;
+            }
+            .hero h1 {
+                font-size: 24px;
+            }
+            .hero-search {
+                flex-direction: column;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .drug-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .main-content {
+                padding: 12px;
+            }
+            .navbar {
+                padding: 0 12px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .detail-actions {
+                flex-direction: column;
+            }
+            .add-to-cart-btn {
+                width: 100%;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .branch-grid {
+                grid-template-columns: 1fr;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .promo-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .promo-hero .promo-big {
+                font-size: 32px;
+                margin-top: 10px;
+            }
+            .auth-wrapper {
+                margin: 20px 12px;
+            }
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="flex items-center gap-4">
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="logo" onclick="navigate('home')">
+                <i class="fas fa-leaf"></i>
+                GREEN PHARMA
+            </a>
+        </div>
+
+        <div class="nav-links flex items-center gap-1" id="navLinks">
+            <a class="nav-link active" onclick="navigate('home')">🏠 Bosh sahifa</a>
+            <a class="nav-link" onclick="navigate('catalog')">📦 Katalog</a>
+            <a class="nav-link" onclick="navigate('promo')">🏷️ Aksiyalar</a>
+            <a class="nav-link" onclick="navigate('blog')">📖 Blog</a>
+            <a class="nav-link" onclick="navigate('branches')">📍 Filiallar</a>
+            <a class="nav-link" onclick="navigate('chat')">🤖 AI Bot</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button class="icon-btn" onclick="toggleTheme()" title="Mavzu">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="icon-btn relative" onclick="navigate('favorites')" title="Sevimlilar">
+                <i class="fas fa-heart"></i>
+                <span class="badge" id="favBadge">0</span>
+            </button>
+            <button class="icon-btn relative" onclick="navigate('cart')" title="Savatcha">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </button>
+            <button class="icon-btn" onclick="navigate('login')" title="Profil">
+                <i class="fas fa-user"></i>
+            </button>
+            <button class="nav-btn hidden md:block" onclick="navigate('register')">Ro'yxatdan o'tish</button>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a class="nav-link active" onclick="navigate('home');closeMobileMenu()">🏠 Bosh sahifa</a>
+        <a class="nav-link" onclick="navigate('catalog');closeMobileMenu()">📦 Katalog</a>
+        <a class="nav-link" onclick="navigate('promo');closeMobileMenu()">🏷️ Aksiyalar</a>
+        <a class="nav-link" onclick="navigate('blog');closeMobileMenu()">📖 Blog</a>
+        <a class="nav-link" onclick="navigate('branches');closeMobileMenu()">📍 Filiallar</a>
+        <a class="nav-link" onclick="navigate('chat');closeMobileMenu()">🤖 AI Bot</a>
+        <a class="nav-link" onclick="navigate('contacts');closeMobileMenu()">📞 Kontaktlar</a>
+        <a class="nav-link" onclick="navigate('about');closeMobileMenu()">ℹ️ Biz haqimizda</a>
+        <a class="nav-link" onclick="navigate('user');closeMobileMenu()">👤 Profil</a>
+        <a class="nav-link" onclick="navigate('orders');closeMobileMenu()">📋 Buyurtmalar</a>
+        <a class="nav-link" onclick="navigate('admin');closeMobileMenu()">📊 Admin</a>
+        <hr class="border-[var(--border)] my-2">
+        <a class="nav-link" onclick="navigate('login');closeMobileMenu()">🔑 Kirish</a>
+        <a class="nav-link" onclick="navigate('register');closeMobileMenu()">📝 Ro'yxatdan o'tish</a>
+    </div>
+
+    <!-- ===== MAIN WRAPPER ===== -->
+    <div class="flex">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-label">Asosiy</div>
+            <button class="sidebar-item active" onclick="navigate('home')">
+                <i class="fas fa-home"></i> Bosh sahifa
+            </button>
+            <button class="sidebar-item" onclick="navigate('catalog')">
+                <i class="fas fa-box"></i> Katalog
+            </button>
+            <button class="sidebar-item" onclick="navigate('promo')">
+                <i class="fas fa-tags"></i> Aksiyalar
+                <span class="sidebar-badge">5</span>
+            </button>
+            <button class="sidebar-item" onclick="navigate('blog')">
+                <i class="fas fa-newspaper"></i> Blog
+            </button>
+            <button class="sidebar-item" onclick="navigate('branches')">
+                <i class="fas fa-map-marker-alt"></i> Filiallar
+            </button>
+            <button class="sidebar-item" onclick="navigate('contacts')">
+                <i class="fas fa-phone"></i> Kontaktlar
+            </button>
+            <button class="sidebar-item" onclick="navigate('about')">
+                <i class="fas fa-info-circle"></i> Biz haqimizda
+            </button>
+
+            <div class="sidebar-label">Mening sahifam</div>
+            <button class="sidebar-item" onclick="navigate('cart')">
+                <i class="fas fa-shopping-cart"></i> Savatcha
+                <span class="sidebar-badge" id="sidebarCartBadge">0</span>
+            </button>
+            <button class="sidebar-item" onclick="navigate('favorites')">
+                <i class="fas fa-heart"></i> Sevimlilar
+                <span class="sidebar-badge" id="sidebarFavBadge">0</span>
+            </button>
+            <button class="sidebar-item" onclick="navigate('user')">
+                <i class="fas fa-user"></i> Profil
+            </button>
+            <button class="sidebar-item" onclick="navigate('orders')">
+                <i class="fas fa-clipboard-list"></i> Buyurtmalar
+            </button>
+            <button class="sidebar-item" onclick="navigate('reminder')">
+                <i class="fas fa-clock"></i> Eslatmalar
+            </button>
+
+            <div class="sidebar-label">AI & Bot</div>
+            <button class="sidebar-item" onclick="navigate('chat')">
+                <i class="fas fa-robot"></i> AI Maslahatchi
+            </button>
+
+            <div class="sidebar-label">Admin</div>
+            <button class="sidebar-item" onclick="navigate('admin')">
+                <i class="fas fa-chart-bar"></i> Admin Panel
+            </button>
+
+            <div class="sidebar-label">Kirish</div>
+            <button class="sidebar-item" onclick="navigate('login')">
+                <i class="fas fa-sign-in-alt"></i> Kirish
+            </button>
+            <button class="sidebar-item" onclick="navigate('register')">
+                <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+            </button>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+
+            <!-- HOME -->
+            <section class="page active" id="page-home">
+                <div class="hero">
+                    <h1>💚 GREEN PHARMA</h1>
+                    <p>2500+ sertifikatlangan dori · 30 daqiqada yetkazib berish · 24/7 AI maslahat</p>
+                    <div class="hero-search">
+                        <input type="text" id="heroSearch" placeholder="Dori yoki kasallik nomi..." oninput="handleHeroSearch()" onkeydown="if(event.key==='Enter')searchDrugs()">
+                        <button onclick="searchDrugs()"><i class="fas fa-search"></i> Qidirish</button>
+                    </div>
+                    <div class="search-results hidden mt-3" id="heroResults"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2,543</div>
+                        <div class="stat-label">💊 Dori turlari</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">📍 Filiallar</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">🕐 Ish vaqti</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">30 min</div>
+                        <div class="stat-label">🚚 Yetkazib berish</div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <div class="section-title"><i class="fas fa-fire"></i> Ommabop dorilar</div>
+                    <button class="see-all" onclick="navigate('catalog')">Barchasini ko'rish →</button>
+                </div>
+                <div class="drug-grid" id="popularDrugs"></div>
+
+                <div class="section-header">
+                    <div class="section-title"><i class="fas fa-tags"></i> Aksiyali dorilar</div>
+                    <button class="see-all" onclick="navigate('promo')">Ko'proq →</button>
+                </div>
+                <div class="drug-grid" id="promoDrugs"></div>
+            </section>
+
+            <!-- CATALOG -->
+            <section class="page" id="page-catalog">
+                <div class="section-title mb-4"><i class="fas fa-box"></i> Dorilar katalogi</div>
+                <div class="flex flex-wrap gap-3 mb-4">
+                    <input class="flex-1 min-w-[200px] px-4 py-2.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all" id="catalogSearch" placeholder="Dori qidiring..." oninput="filterCatalog()">
+                    <select class="px-4 py-2.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all" id="catalogSort" onchange="filterCatalog()">
+                        <option value="">Saralash</option>
+                        <option value="asc">Narx: arzondan</option>
+                        <option value="desc">Narx: qimmatdan</option>
+                        <option value="name">Nomi bo'yicha</option>
+                        <option value="rating">Reyting bo'yicha</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-4" id="categoryChips"></div>
+                <div class="drug-grid" id="catalogGrid"></div>
+            </section>
+
+            <!-- DETAIL -->
+            <section class="page" id="page-detail">
+                <button class="mb-4 px-4 py-2 border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition-all text-sm cursor-pointer" onclick="navigate('catalog')">
+                    <i class="fas fa-arrow-left"></i> Orqaga
+                </button>
+                <div class="detail-layout" id="detailContent"></div>
+                <div class="mt-6">
+                    <div class="section-title mb-3"><i class="fas fa-comments"></i> Sharhlar</div>
+                    <div id="detailReviews"></div>
+                    <div class="form-section mt-4">
+                        <div class="section-title">Sharh qoldiring</div>
+                        <div class="flex gap-1 text-2xl cursor-pointer mb-2" id="starSelector">
+                            <span onclick="setRating(1)">☆</span>
+                            <span onclick="setRating(2)">☆</span>
+                            <span onclick="setRating(3)">☆</span>
+                            <span onclick="setRating(4)">☆</span>
+                            <span onclick="setRating(5)">☆</span>
+                        </div>
+                        <textarea class="w-full p-3 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all resize-none" id="reviewText" placeholder="Fikringizni yozing..." rows="3"></textarea>
+                        <button class="mt-3 px-6 py-2.5 bg-[var(--primary-gradient)] text-white rounded-[var(--radius-sm)] font-semibold text-sm hover:scale-105 transition-all" onclick="submitReview()">Yuborish</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CART -->
+            <section class="page" id="page-cart">
+                <div class="section-title mb-4"><i class="fas fa-shopping-cart"></i> Savatcha</div>
+                <div class="cart-layout">
+                    <div id="cartItems"></div>
+                    <div class="summary-box">
+                        <div class="summary-title">Buyurtma xulosasi</div>
+                        <div class="summary-row"><span>Mahsulotlar</span><span id="cartCount">0 ta</span></div>
+                        <div class="summary-row"><span>Chegirma</span><span class="text-[var(--primary)]" id="cartDiscount">−0</span></div>
+                        <div class="summary-row"><span>Yetkazib berish</span><span id="cartDelivery">10,000 so'm</span></div>
+                        <div class="promo-input">
+                            <input type="text" id="promoInput" placeholder="Promo kod (GREEN10)">
+                            <button onclick="applyPromo()">OK</button>
+                        </div>
+                        <div class="summary-total"><span>Jami</span><span class="text-[var(--primary)]" id="cartTotal">0</span></div>
+                        <button class="checkout-btn" onclick="navigate('checkout')"><i class="fas fa-credit-card"></i> Buyurtma berish</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHECKOUT -->
+            <section class="page" id="page-checkout">
+                <div class="section-title mb-4"><i class="fas fa-credit-card"></i> Buyurtma berish</div>
+                <div class="checkout-layout">
+                    <div>
+                        <div class="form-section">
+                            <div class="section-title">👤 Shaxsiy ma'lumotlar</div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Ism</label><input id="checkoutName" value="Alisher" placeholder="Ismingiz"></div>
+                                <div class="form-group"><label>Familiya</label><input id="checkoutSurname" value="Karimov" placeholder="Familiyangiz"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Telefon</label><input id="checkoutPhone" value="+998 90 123 45 67" placeholder="+998 90 000 00 00"></div>
+                                <div class="form-group"><label>Email</label><input id="checkoutEmail" value="alisher@gmail.com" placeholder="email@mail.com"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-title">🚚 Yetkazib berish</div>
+                            <div class="radio-group" id="deliveryRadio">
+                                <div class="radio-option active" onclick="selectDelivery(this, 'delivery')">🚚 Yetkazib berish</div>
+                                <div class="radio-option" onclick="selectDelivery(this, 'pickup')">🏪 O'zi olib ketish</div>
+                            </div>
+                            <div id="addressSection" class="mt-3">
+                                <div class="form-group full mb-3"><label>Manzil</label><input id="checkoutAddress" value="Chilonzor, 12-uy" placeholder="Ko'cha, uy raqami..."></div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Shahar</label>
+                                        <select class="w-full p-2.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all">
+                                            <option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Namangan</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group"><label>Tezlik</label>
+                                        <select class="w-full p-2.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all" id="checkoutSpeed" onchange="updateCheckoutSummary()">
+                                            <option value="10000">Oddiy 30-60 min — 10,000</option>
+                                            <option value="20000">Tez 15-30 min — 20,000</option>
+                                            <option value="0">Ertalabki (bepul)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-title">💳 To'lov usuli</div>
+                            <div class="radio-group" id="paymentRadio">
+                                <div class="radio-option active" onclick="selectPayment(this)">💳 Karta</div>
+                                <div class="radio-option" onclick="selectPayment(this)">💵 Naqd</div>
+                                <div class="radio-option" onclick="selectPayment(this)">📱 Payme</div>
+                                <div class="radio-option" onclick="selectPayment(this)">🏦 Click</div>
+                            </div>
+                        </div>
+
+                        <button class="submit-btn" onclick="placeOrder()"><i class="fas fa-check-circle"></i> Buyurtmani tasdiqlash</button>
+                    </div>
+
+                    <div>
+                        <div class="summary-box">
+                            <div class="summary-title">Sizning buyurtmangiz</div>
+                            <div id="checkoutItems"></div>
+                            <div class="summary-row mt-3"><span>Mahsulotlar</span><span id="checkoutSubtotal">0</span></div>
+                            <div class="summary-row"><span>Yetkazib berish</span><span id="checkoutDelivery">10,000 so'm</span></div>
+                            <div class="summary-row"><span>Chegirma</span><span class="text-[var(--primary)]" id="checkoutDiscount">−0</span></div>
+                            <div class="summary-total"><span>Jami</span><span class="text-[var(--primary)]" id="checkoutTotal">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROMO -->
+            <section class="page" id="page-promo">
+                <div class="promo-hero">
+                    <div>
+                        <div class="promo-title">🔥 Haftalik chegirmalar!</div>
+                        <div class="promo-sub">Vitaminlar va immunitet dorilarida katta chegirma</div>
+                        <div class="timer">
+                            <div class="timer-block"><div class="num" id="timerH">02</div><div class="label">soat</div></div>
+                            <div class="timer-block"><div class="num" id="timerM">34</div><div class="label">daqiqa</div></div>
+                            <div class="timer-block"><div class="num" id="timerS">15</div><div class="label">soniya</div></div>
+                        </div>
+                    </div>
+                    <div class="promo-big">−30%</div>
+                </div>
+
+                <div class="promo-grid">
+                    <div class="promo-card">
+                        <div><div class="promo-card-title">2 ta olsang 3 tasi tekin</div><div class="promo-card-sub">Paratsetamol va No-spa</div></div>
+                        <div class="promo-card-value">3=2</div>
+                    </div>
+                    <div class="promo-card">
+                        <div><div class="promo-card-title">Bolalar dorisi −20%</div><div class="promo-card-sub">Barcha bolalar dorilarida</div></div>
+                        <div class="promo-card-value" style="color:#3b82f6">−20%</div>
+                    </div>
+                    <div class="promo-card">
+                        <div><div class="promo-card-title">Vitamin kompleks −35%</div><div class="promo-card-sub">Omega-3, B12, D3, C</div></div>
+                        <div class="promo-card-value">−35%</div>
+                    </div>
+                    <div class="promo-card">
+                        <div><div class="promo-card-title">Ertalabki buyurtma bepul</div><div class="promo-card-sub">07:00–10:00 oralig'ida</div></div>
+                        <div class="promo-card-value" style="font-size:16px;color:#92400e">Bepul yetkazish</div>
+                    </div>
+                </div>
+
+                <div class="section-title mb-3"><i class="fas fa-tags"></i> Aksiyali dorilar</div>
+                <div class="drug-grid" id="promoList"></div>
+            </section>
+
+            <!-- BLOG -->
+            <section class="page" id="page-blog">
+                <div class="section-title mb-4"><i class="fas fa-newspaper"></i> Blog va maslahatlar</div>
+                <div class="flex flex-wrap gap-2 mb-4" id="blogChips"></div>
+                <div class="blog-grid" id="blogGrid"></div>
+            </section>
+
+            <!-- BRANCHES -->
+            <section class="page" id="page-branches">
+                <div class="section-title mb-4"><i class="fas fa-map-marker-alt"></i> Filiallarimiz</div>
+                <div class="branch-map">
+                    <div class="map-icon">🗺️</div>
+                    <div>Toshkent shahridagi 12 ta filial</div>
+                    <div class="text-sm opacity-70">Google Maps integratsiyasi</div>
+                </div>
+                <div class="branch-grid" id="branchGrid"></div>
+            </section>
+
+            <!-- CONTACTS -->
+            <section class="page" id="page-contacts">
+                <div class="section-title mb-4"><i class="fas fa-phone"></i> Kontaktlar</div>
+                <div class="contacts-grid">
+                    <div class="contact-card"><div class="contact-icon">📞</div><div class="contact-title">Telefon</div><div class="contact-value">+998 71 123-45-67<br>+998 90 000-00-00</div></div>
+                    <div class="contact-card"><div class="contact-icon">📧</div><div class="contact-title">Email</div><div class="contact-value">info@greenpharma.uz<br>support@greenpharma.uz</div></div>
+                    <div class="contact-card"><div class="contact-icon">📍</div><div class="contact-title">Asosiy ofis</div><div class="contact-value">Toshkent, Yunusobod<br>Amir Temur 108</div></div>
+                    <div class="contact-card"><div class="contact-icon">🕐</div><div class="contact-title">Ish vaqti</div><div class="contact-value">Dush–Shan: 08:00–22:00<br>Yakshanba: 09:00–20:00</div></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">✉️ Xabar yuborish</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Ismingiz</label><input id="contactName" placeholder="Ism"></div>
+                        <div class="form-group"><label>Email</label><input id="contactEmail" placeholder="Email"></div>
+                    </div>
+                    <div class="form-group full mb-3"><label>Mavzu</label><input id="contactSubject" placeholder="Mavzu"></div>
+                    <div class="form-group full"><label>Xabar</label><textarea id="contactMessage" rows="3" placeholder="Xabaringiz..."></textarea></div>
+                    <button class="mt-3 px-6 py-2.5 bg-[var(--primary-gradient)] text-white rounded-[var(--radius-sm)] font-semibold text-sm hover:scale-105 transition-all" onclick="sendContact()"><i class="fas fa-paper-plane"></i> Yuborish</button>
+                </div>
+            </section>
+
+            <!-- ABOUT -->
+            <section class="page" id="page-about">
+                <div class="about-hero">
+                    <h1>💚 GREEN PHARMA haqida</h1>
+                    <p>2020 yildan beri O'zbekistonda sifatli dori va sog'liqni saqlash xizmatlarini taqdim etib kelmoqdamiz</p>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card"><div class="value-icon">✅</div><div class="value-title">Sifat kafolati</div><div class="value-desc">Barcha dorilar sertifikatlangan va asl manbaalardan</div></div>
+                    <div class="value-card"><div class="value-icon">🚀</div><div class="value-title">Tez yetkazish</div><div class="value-desc">Toshkent bo'ylab 30 daqiqada yetkazib berish</div></div>
+                    <div class="value-card"><div class="value-icon">🤖</div><div class="value-title">AI Maslahat</div><div class="value-desc">Sun'iy intellekt yordamida 24/7 dori maslahat</div></div>
+                    <div class="value-card"><div class="value-icon">💰</div><div class="value-title">Qulay narx</div><div class="value-desc">Eng raqobatbardosh narxlar va muntazam aksiyalar</div></div>
+                    <div class="value-card"><div class="value-icon">🔒</div><div class="value-title">Xavfsiz</div><div class="value-desc">Shaxsiy ma'lumotlar va to'lovlar to'liq himoyalangan</div></div>
+                    <div class="value-card"><div class="value-icon">❤️</div><div class="value-title">G'amxo'rlik</div><div class="value-desc">Har bir mijozimizning sog'lig'i uchun mas'ulmiz</div></div>
+                </div>
+
+                <div class="section-title mb-3"><i class="fas fa-users"></i> Jamoamiz</div>
+                <div class="team-grid">
+                    <div class="team-card"><div class="team-avatar">AK</div><div class="team-name">Alisher Karimov</div><div class="team-role">CEO & Asoschisi</div></div>
+                    <div class="team-card"><div class="team-avatar">MT</div><div class="team-name">Malika Toshmatova</div><div class="team-role">Bosh farmatsevt</div></div>
+                    <div class="team-card"><div class="team-avatar">SR</div><div class="team-name">Sherzod Rahimov</div><div class="team-role">IT director</div></div>
+                    <div class="team-card"><div class="team-avatar">NB</div><div class="team-name">Nodira Boymurodova</div><div class="team-role">Marketing</div></div>
+                    <div class="team-card"><div class="team-avatar">ZU</div><div class="team-name">Zulfiya Umarova</div><div class="team-role">Mijozlar xizmati</div></div>
+                    <div class="team-card"><div class="team-avatar">JQ</div><div class="team-name">Jasur Qodirov</div><div class="team-role">Logistika</div></div>
+                </div>
+            </section>
+
+            <!-- USER -->
+            <section class="page" id="page-user">
+                <div class="user-layout">
+                    <div class="user-sidebar">
+                        <div class="user-avatar">AK</div>
+                        <div class="user-name">Alisher Karimov</div>
+                        <div class="user-email">alisher@gmail.com</div>
+                        <button class="user-menu-item active" onclick="switchUserTab('orders', this)"><i class="fas fa-clipboard-list"></i> Buyurtmalar</button>
+                        <button class="user-menu-item" onclick="switchUserTab('favorites', this)"><i class="fas fa-heart"></i> Sevimlilar</button>
+                        <button class="user-menu-item" onclick="switchUserTab('profile', this)"><i class="fas fa-user-cog"></i> Profil</button>
+                        <button class="user-menu-item" onclick="switchUserTab('addresses', this)"><i class="fas fa-map-pin"></i> Manzillar</button>
+                        <button class="user-menu-item" onclick="switchUserTab('reminders', this)"><i class="fas fa-clock"></i> Eslatmalar</button>
+                        <button class="user-menu-item text-red-500 mt-2" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                    </div>
+                    <div class="user-content" id="userContent"></div>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="page" id="page-orders">
+                <div class="section-title mb-4"><i class="fas fa-clipboard-list"></i> Buyurtmalar tarixi</div>
+                <div id="ordersList"></div>
+            </section>
+
+            <!-- FAVORITES -->
+            <section class="page" id="page-favorites">
+                <div class="section-title mb-4"><i class="fas fa-heart"></i> Sevimli dorilar</div>
+                <div class="drug-grid" id="favoritesGrid"></div>
+            </section>
+
+            <!-- REMINDER -->
+            <section class="page" id="page-reminder">
+                <div class="section-title mb-4"><i class="fas fa-clock"></i> Dori eslatmalari</div>
+                <div class="form-section max-w-lg">
+                    <div class="form-row">
+                        <div class="form-group"><label>Dori nomi</label><input id="reminderName" placeholder="Paratsetamol..."></div>
+                        <div class="form-group"><label>Dozasi</label><input id="reminderDose" placeholder="1 tabletka"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Vaqt</label><input id="reminderTime" type="time" value="08:00"></div>
+                        <div class="form-group"><label>Davomiyligi</label>
+                            <select id="reminderDays" class="w-full p-2.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] text-[var(--text)] text-sm outline-none focus:border-[var(--primary)] transition-all">
+                                <option>3 kun</option><option>7 kun</option><option>14 kun</option><option>30 kun</option><option>Doimo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="mt-2 px-6 py-2.5 bg-[var(--primary-gradient)] text-white rounded-[var(--radius-sm)] font-semibold text-sm hover:scale-105 transition-all" onclick="addReminder()"><i class="fas fa-plus"></i> Eslatma qo'shish</button>
+                </div>
+                <div id="reminderList" class="mt-4"></div>
+            </section>
+
+            <!-- CHAT -->
+            <section class="page" id="page-chat">
+                <div class="section-title mb-4"><i class="fas fa-robot"></i> AI Maslahatchi</div>
+                <div class="chat-layout">
+                    <div class="chat-box">
+                        <div class="chat-header">
+                            <div class="chat-avatar">🤖</div>
+                            <div>
+                                <div class="chat-name">Green Pharma AI</div>
+                                <div class="chat-status">● Onlayn</div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message bot">
+                                Salom! Men Green Pharma AI maslahatchi botiman 👋<br>Dorilar haqida savol bering!
+                                <span class="msg-time">Hozir</span>
+                                <div class="chat-quick">
+                                    <button onclick="sendQuickMessage('Bosh og\'rig\'i uchun dori')">💊 Bosh og'rig'i</button>
+                                    <button onclick="sendQuickMessage('Harorat tushirish')">🌡️ Harorat</button>
+                                    <button onclick="sendQuickMessage('Vitaminlar')">☀️ Vitaminlar</button>
+                                    <button onclick="sendQuickMessage('Paratsetamol narxi')">💰 Narx</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chatInput" placeholder="Savolingizni yozing..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+                            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-card">
+                            <div class="card-title">✈️ Telegram Bot</div>
+                            <div class="card-text">✓ Dori qidirish<br>✓ Narxni ko'rish<br>✓ Buyurtma berish<br>✓ Yetkazish holati</div>
+                            <button class="tg-btn" onclick="toast('Telegram botga o\'tish...', 'success')"><i class="fab fa-telegram"></i> @GreenPharmaBot</button>
+                        </div>
+                        <div class="chat-sidebar-card">
+                            <div class="card-title">⏰ Reminder Bot</div>
+                            <div class="card-text">✓ Dori ichish vaqti<br>✓ Telegram xabar<br>✓ Kun davomida</div>
+                            <button class="tg-btn" style="background:var(--primary)" onclick="navigate('reminder')">Sozlash →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADMIN -->
+            <section class="page" id="page-admin">
+                <div class="section-title mb-4"><i class="fas fa-chart-bar"></i> Admin Panel</div>
+                <div class="admin-grid" id="adminStats"></div>
+                <div class="admin-tabs" id="adminTabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('orders', this)">Buyurtmalar</button>
+                    <button class="admin-tab" onclick="switchAdminTab('drugs', this)">Dorilar</button>
+                    <button class="admin-tab" onclick="switchAdminTab('users', this)">Foydalanuvchilar</button>
+                    <button class="admin-tab" onclick="switchAdminTab('stats', this)">Statistika</button>
+                </div>
+                <div id="adminContent"></div>
+            </section>
+
+            <!-- LOGIN -->
+            <section class="page" id="page-login">
+                <div class="auth-wrapper">
+                    <div class="auth-card">
+                        <div class="auth-icon">💚</div>
+                        <div class="auth-title">Kirish</div>
+                        <div class="auth-sub">Green Pharma akkauntingizga kiring</div>
+                        <div class="social-auth">
+                            <button onclick="toast('Google orqali kirish', 'success')"><i class="fab fa-google"></i> Google</button>
+                            <button onclick="toast('Telegram orqali kirish', 'success')"><i class="fab fa-telegram"></i> Telegram</button>
+                        </div>
+                        <div class="divider">yoki</div>
+                        <div class="form-group mb-3"><label>Email yoki telefon</label><input id="loginEmail" placeholder="email@mail.com"></div>
+                        <div class="form-group mb-2"><label>Parol</label><input id="loginPassword" type="password" placeholder="••••••••"></div>
+                        <div class="text-right text-sm text-[var(--primary)] cursor-pointer hover:underline mb-3">Parolni unutdim?</div>
+                        <button class="auth-btn" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Kirish</button>
+                        <div class="auth-switch">Akkaunt yo'qmi? <button onclick="navigate('register')">Ro'yxatdan o'ting</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REGISTER -->
+            <section class="page" id="page-register">
+                <div class="auth-wrapper">
+                    <div class="auth-card">
+                        <div class="auth-icon">💚</div>
+                        <div class="auth-title">Ro'yxatdan o'tish</div>
+                        <div class="auth-sub">Yangi akkaunt yarating</div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Ism</label><input id="registerName" placeholder="Ismingiz"></div>
+                            <div class="form-group"><label>Familiya</label><input id="registerSurname" placeholder="Familiyangiz"></div>
+                        </div>
+                        <div class="form-group mb-3"><label>Telefon</label><input id="registerPhone" placeholder="+998 90 000 00 00"></div>
+                        <div class="form-group mb-3"><label>Email</label><input id="registerEmail" placeholder="email@mail.com"></div>
+                        <div class="form-group mb-3"><label>Parol (kamida 8 belgi)</label><input id="registerPassword" type="password" placeholder="••••••••"></div>
+                        <div class="form-group mb-3"><label>Parolni tasdiqlash</label><input id="registerPassword2" type="password" placeholder="••••••••"></div>
+                        <button class="auth-btn" onclick="handleRegister()"><i class="fas fa-user-plus"></i> Ro'yxatdan o'tish</button>
+                        <div class="auth-switch">Akkaunt bormi? <button onclick="navigate('login')">Kiring</button></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ============================================================
+        // DATA
+        // ============================================================
+        let DRUGS = [];
+        let CART = {};
+        let FAVORITES = new Set();
+        let CURRENT_USER = null;
+        let CURRENT_DRUG = null;
+        let REVIEW_RATING = 5;
+        let REVIEWS = {};
+        let REMINDERS = [];
+        let ORDERS = [];
+        let BRANCHES = [];
+        let BLOGS = [];
+        let CATEGORIES = [];
+        let PROMO_APPLIED = false;
+        let TIMER_H = 2,
+            TIMER_M = 34,
+            TIMER_S = 15;
+        let IS_DARK = false;
+
+        // ============================================================
+        // API CALLS
+        // ============================================================
+        const API_URL = 'http://localhost:5000/api';
+
+        async function apiFetch(endpoint, options = {}) {
+            const res = await fetch(`${API_URL}${endpoint}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(options.headers || {})
+                },
+                ...options
+            });
+            return res.json();
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadData();
+            renderHome();
+            renderCatalog();
+            renderPromo();
+            renderBlog();
+            renderBranches();
+            renderOrders();
+            renderFavorites();
+            renderReminders();
+            renderAdmin();
+            updateCartBadge();
+            updateFavBadge();
+            startTimer();
+            checkAuth();
+        });
+
+        async function loadData() {
+            try {
+                const [drugsRes, branchesRes, blogsRes, catsRes] = await Promise.all([
+                    apiFetch('/drugs'),
+                    apiFetch('/branches'),
+                    apiFetch('/blogs'),
+                    apiFetch('/drugs/categories')
+                ]);
+
+                DRUGS = drugsRes || [];
+                BRANCHES = branchesRes || [];
+                BLOGS = blogsRes || [];
+                CATEGORIES = ['Barchasi', ...(catsRes || [])];
+
+                // Load cart from localStorage
+                const savedCart = localStorage.getItem('green_cart');
+                if (savedCart) CART = JSON.parse(savedCart);
+
+                // Load favorites from localStorage
+                const savedFavs = localStorage.getItem('green_favs');
+                if (savedFavs) FAVORITES = new Set(JSON.parse(savedFavs));
+
+                // Load reminders from localStorage
+                const savedRems = localStorage.getItem('green_rems');
+                if (savedRems) REMINDERS = JSON.parse(savedRems);
+
+                // Load orders from localStorage
+                const savedOrders = localStorage.getItem('green_orders');
+                if (savedOrders) ORDERS = JSON.parse(savedOrders);
+
+                // Load reviews from localStorage
+                const savedReviews = localStorage.getItem('green_reviews');
+                if (savedReviews) REVIEWS = JSON.parse(savedReviews);
+
+                // Load user from localStorage
+                const savedUser = localStorage.getItem('green_user');
+                if (savedUser) CURRENT_USER = JSON.parse(savedUser);
+
+            } catch (e) {
+                console.error('Error loading data:', e);
+                // Fallback data
+                if (!DRUGS.length) loadFallbackData();
+            }
+        }
+
+        function loadFallbackData() {
+            DRUGS = [
+                { id: 1, name: "Paratsetamol 500mg", category: "Og'riq qoldiruvchi", price: 4500, old_price: 6000,
+                    emoji: "💊", image: "", rating: 4.8, reviews_count: 234, stock: 20, rx: false,
+                    description: "Og'riq va harorat pasaytiruvchi.", maker: "Pharmstandard", country: "Rossiya",
+                    exp_date: "2026-12" },
+                { id: 2, name: "No-spa 40mg", category: "Spazmolitik", price: 8200, old_price: null, emoji: "💉",
+                    image: "", rating: 4.6, reviews_count: 189, stock: 15, rx: false,
+                    description: "Ichki a'zolar spazmini bartaraf etuvchi.", maker: "Sanofi", country: "Fransiya",
+                    exp_date: "2025-08" },
+                { id: 3, name: "Mezim Forte", category: "Hazm qilish", price: 12500, old_price: 15000, emoji: "🔴",
+                    image: "", rating: 4.5, reviews_count: 312, stock: 10, rx: false,
+                    description: "Oshqozon-ichak fermentativ preparati.", maker: "Berlin-Chemie", country: "Germaniya",
+                    exp_date: "2026-03" },
+                { id: 4, name: "Bromgeksin 8mg", category: "Nafas yo'li", price: 7800, old_price: null, emoji: "🟡",
+                    image: "", rating: 4.3, reviews_count: 156, stock: 12, rx: false,
+                    description: "Balg'amni suyuqlashtiruvchi va yo'tal qoldiruvchi.", maker: "Polpharma",
+                    country: "Polsha", exp_date: "2025-10" },
+                { id: 5, name: "Vizin ko'z tomchisi", category: "Ko'z dorilar", price: 18000, old_price: null,
+                    emoji: "👁️", image: "", rating: 4.7, reviews_count: 98, stock: 8, rx: false,
+                    description: "Ko'z qizarishini va quruqligini yo'qotuvchi tomchi.", maker: "Pfizer", country: "AQSh",
+                    exp_date: "2025-06" },
+                { id: 6, name: "Amoksiklav 625mg", category: "Antibiotiklar", price: 45000, old_price: 55000,
+                    emoji: "🔵", image: "", rating: 4.4, reviews_count: 267, stock: 5, rx: true,
+                    description: "Keng spektrli antibiotik.", maker: "GlaxoSmithKline", country: "UK",
+                exp_date: "2026-01" },
+                { id: 7, name: "Vitamin D3 1000IU", category: "Vitaminlar", price: 22000, old_price: 28000,
+                    emoji: "☀️", image: "", rating: 4.9, reviews_count: 445, stock: 20, rx: false,
+                    description: "Suyak va immunitet sog'lig'i uchun zarur vitamin.", maker: "NOW Foods",
+                    country: "AQSh", exp_date: "2026-07" },
+                { id: 8, name: "Omega-3 kapsulalar", category: "Vitaminlar", price: 35000, old_price: 45000,
+                    emoji: "🐟", image: "", rating: 4.8, reviews_count: 523, stock: 15, rx: false,
+                    description: "Yurak-qon tomir sog'lig'i va miya faoliyati uchun.", maker: "Solgar", country: "AQSh",
+                    exp_date: "2026-04" },
+                { id: 9, name: "Suprastin 25mg", category: "Allergiya", price: 6500, old_price: null, emoji: "🟠",
+                    image: "", rating: 4.2, reviews_count: 178, stock: 10, rx: false,
+                    description: "Allergiyaga qarshi preparat.", maker: "Egis", country: "Vengriya",
+                exp_date: "2025-11" },
+                { id: 10, name: "Magne B6", category: "Minerallar", price: 32000, old_price: 40000, emoji: "💜",
+                    image: "", rating: 4.6, reviews_count: 298, stock: 12, rx: false,
+                    description: "Magniy va B6 vitamini. Asab tizimini mustahkamlaydi.", maker: "Sanofi",
+                    country: "Fransiya", exp_date: "2026-05" },
+                { id: 11, name: "Ibuprofen 400mg", category: "Og'riq qoldiruvchi", price: 6200, old_price: null,
+                    emoji: "🟢", image: "", rating: 4.5, reviews_count: 203, stock: 18, rx: false,
+                    description: "Yallig'lanishga qarshi og'riq qoldiruvchi.", maker: "Pharmstandard",
+                    country: "Rossiya", exp_date: "2026-02" },
+                { id: 12, name: "Vitamin C 500mg", category: "Vitaminlar", price: 9500, old_price: 14000, emoji: "🍊",
+                    image: "", rating: 4.7, reviews_count: 389, stock: 25, rx: false,
+                    description: "Immunitetni mustahkamlaydi, antioksidant ta'sir.", maker: "Nature's Bounty",
+                    country: "AQSh", exp_date: "2026-08" }
+            ];
+
+            CATEGORIES = ['Barchasi', "Og'riq qoldiruvchi", "Antibiotiklar", "Vitaminlar", "Nafas yo'li", "Ko'z dorilar",
+                "Allergiya", "Minerallar", "Hazm qilish", "Spazmolitik"
+            ];
+
+            BRANCHES = [
+                { id: 1, name: "Chilonzor filiali", address: "Bunyodkor ko'chasi 12A", phone: "+998712345678",
+                    hours: "08:00–22:00", lat: 41.3111, lng: 69.2797, open: 1 },
+                { id: 2, name: "Yunusobod filiali", address: "Amir Temur shoh ko'chasi 45", phone: "+998712345679",
+                    hours: "08:00–22:00", lat: 41.3222, lng: 69.2897, open: 1 },
+                { id: 3, name: "Sergeli filiali", address: "Sergeli 7-kvartal, 23-uy", phone: "+998712345680",
+                    hours: "09:00–21:00", lat: 41.2987, lng: 69.2597, open: 1 },
+                { id: 4, name: "Mirzo Ulug'bek filiali", address: "Mirobod ko'chasi 88", phone: "+998712345681",
+                    hours: "08:00–22:00", lat: 41.3333, lng: 69.2997, open: 0 },
+                { id: 5, name: "Yakkasaroy filiali", address: "Mustaqillik ko'chasi 32", phone: "+998712345682",
+                    hours: "08:00–23:00", lat: 41.3444, lng: 69.3097, open: 1 },
+                { id: 6, name: "Shayxontohur filiali", address: "Hamza ko'chasi 56A", phone: "+998712345683",
+                    hours: "24 soat", lat: 41.3555, lng: 69.3197, open: 1 }
+            ];
+
+            BLOGS = [
+                { id: 1, title: "Bosh og'rig'ida qanday dori ichish kerak?", category: "health", tag: "Sog'liq",
+                    excerpt: "Paratsetamol yoki Ibuprofen qachon qo'llaniladi?", emoji: "🧠", date: "12 iyun 2025",
+                    read_time: "5 daqiqa" },
+                { id: 2, title: "Antibiotikni to'g'ri ichish bo'yicha 7 qoida", category: "drugs", tag: "Dorilar",
+                    excerpt: "Antibiotikni noto'g'ri qabul qilish rezistentlikka olib keladi.", emoji: "🔵",
+                    date: "8 iyun 2025", read_time: "7 daqiqa" },
+                { id: 3, title: "Immunitetni kuchaytirish uchun vitaminlar", category: "health", tag: "Sog'liq",
+                    excerpt: "Vitamin C, D3 va Zinc kombinatsiyasi immunitet uchun qanday yordam beradi?", emoji: "💪",
+                    date: "3 iyun 2025", read_time: "4 daqiqa" },
+                { id: 4, title: "Bolalar uchun harorat tushirishda nima qilish kerak?", category: "kids", tag: "Bolalar",
+                    excerpt: "38°C dan yuqori haroratda qanday harakat qilish kerak?", emoji: "🌡️", date: "28 may 2025",
+                    read_time: "6 daqiqa" },
+                { id: 5, title: "Pravosiz dieta: foyda va zarar", category: "diet", tag: "Dieta",
+                    excerpt: "Ovqatlanish rejimini o'zgartirish oldidan bilishingiz kerak bo'lgan ma'lumotlar.",
+                    emoji: "🥗", date: "20 may 2025", read_time: "8 daqiqa" },
+                { id: 6, title: "Omega-3: kim qabul qilishi kerak?", category: "drugs", tag: "Dorilar",
+                    excerpt: "Yurak-qon tomir sog'lig'i uchun Omega-3 kapsulalarining foydalari.", emoji: "🐟",
+                    date: "15 may 2025", read_time: "5 daqiqa" }
+            ];
+
+            if (!ORDERS.length) {
+                ORDERS = [
+                    { id: "#ORD-20241", date: "12 iyun 2025", drugs: "Paratsetamol, No-spa, Bromgeksin",
+                        status: "delivered", total: 25000 },
+                    { id: "#ORD-20239", date: "5 iyun 2025", drugs: "Mezim Forte, Vitamin C", status: "shipped",
+                        total: 22500 },
+                    { id: "#ORD-20231", date: "28 may 2025", drugs: "Amoksiklav, Suprastin", status: "delivered",
+                        total: 53000 },
+                    { id: "#ORD-20218", date: "10 may 2025", drugs: "Omega-3, Magne B6", status: "delivered",
+                        total: 67000 }
+                ];
+                localStorage.setItem('green_orders', JSON.stringify(ORDERS));
+            }
+
+            if (!REMINDERS.length) {
+                REMINDERS = [
+                    { id: 1, name: "Paratsetamol", dose: "1 tabletka", time: "08:00", days: "7 kun", active: true,
+                        emoji: "💊" },
+                    { id: 2, name: "Vitamin D3", dose: "1 kapsula", time: "09:00", days: "Doimo", active: true,
+                        emoji: "☀️" }
+                ];
+                localStorage.setItem('green_rems', JSON.stringify(REMINDERS));
+            }
+        }
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        function navigate(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll(`.nav-link[onclick*="${page}"]`).forEach(l => l.classList.add('active'));
+
+            // Update sidebar
+            document.querySelectorAll('.sidebar-item').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll(`.sidebar-item[onclick*="${page}"]`).forEach(l => l.classList.add('active'));
+
+            // Close mobile menu
+            closeMobileMenu();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+            const icon = document.querySelector('#menuToggle i');
+            if (icon) {
+                icon.className = document.getElementById('mobileMenu').classList.contains('open') ?
+                    'fas fa-times' : 'fas fa-bars';
+            }
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            const icon = document.querySelector('#menuToggle i');
+            if (icon) icon.className = 'fas fa-bars';
+        }
+
+        // ============================================================
+        // THEME
+        // ============================================================
+        function toggleTheme() {
+            IS_DARK = !IS_DARK;
+            document.documentElement.setAttribute('data-theme', IS_DARK ? 'dark' : '');
+            document.getElementById('themeIcon').className = IS_DARK ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('green_theme', IS_DARK ? 'dark' : 'light');
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        function toast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `${type === 'error' ? '❌' : '✅'} ${message}`;
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================
+        // FORMAT HELPERS
+        // ============================================================
+        function formatPrice(n) {
+            return n ? n.toLocaleString() + ' so\'m' : '0';
+        }
+
+        function getDrug(id) {
+            return DRUGS.find(d => d.id === id);
+        }
+
+        // ============================================================
+        // CART
+        // ============================================================
+        function addToCart(drugId) {
+            CART[drugId] = (CART[drugId] || 0) + 1;
+            saveCart();
+            updateCartBadge();
+            renderCart();
+            toast(`${getDrug(drugId)?.name || 'Dori'} savatchaga qo'shildi`);
+        }
+
+        function updateCartQty(drugId, delta) {
+            const newQty = (CART[drugId] || 0) + delta;
+            if (newQty <= 0) {
+                delete CART[drugId];
+            } else {
+                CART[drugId] = newQty;
+            }
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeFromCart(drugId) {
+            delete CART[drugId];
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        function clearCart() {
+            CART = {};
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('green_cart', JSON.stringify(CART));
+        }
+
+        function updateCartBadge() {
+            const total = Object.values(CART).reduce((a, b) => a + b, 0);
+            document.querySelectorAll('#cartBadge, #sidebarCartBadge').forEach(el => {
+                if (total > 0) {
+                    el.textContent = total;
+                    el.classList.add('show');
+                } else {
+                    el.classList.remove('show');
+                }
+            });
+        }
+
+        function getCartTotal() {
+            let total = 0;
+            let discount = 0;
+            for (const [id, qty] of Object.entries(CART)) {
+                const drug = getDrug(parseInt(id));
+                if (drug) {
+                    total += drug.price * qty;
+                    if (drug.old_price) discount += (drug.old_price - drug.price) * qty;
+                }
+            }
+            return { total, discount };
+        }
+
+        function getCartItemCount() {
+            return Object.values(CART).reduce((a, b) => a + b, 0);
+        }
+
+        // ============================================================
+        // FAVORITES
+        // ============================================================
+        function toggleFavorite(drugId) {
+            if (FAVORITES.has(drugId)) {
+                FAVORITES.delete(drugId);
+                toast('Sevimlilardan olib tashlandi');
+            } else {
+                FAVORITES.add(drugId);
+                toast('Sevimlilarga qo\'shildi ❤️');
+            }
+            saveFavorites();
+            updateFavBadge();
+            renderFavorites();
+        }
+
+        function saveFavorites() {
+            localStorage.setItem('green_favs', JSON.stringify([...FAVORITES]));
+        }
+
+        function updateFavBadge() {
+            const total = FAVORITES.size;
+            document.querySelectorAll('#favBadge, #sidebarFavBadge').forEach(el => {
+                if (total > 0) {
+                    el.textContent = total;
+                    el.classList.add('show');
+                } else {
+                    el.classList.remove('show');
+                }
+            });
+        }
+
+        // ============================================================
+        // RENDER: HOME
+        // ============================================================
+        function renderHome() {
+            const popular = DRUGS.filter(d => d.rating >= 4.5).slice(0, 6);
+            const promo = DRUGS.filter(d => d.old_price).slice(0, 6);
+
+            document.getElementById('popularDrugs').innerHTML = popular.map(d => drugCard(d)).join('');
+            document.getElementById('promoDrugs').innerHTML = promo.map(d => drugCard(d)).join('');
+        }
+
+        // ============================================================
+        // RENDER: DRUG CARD
+        // ============================================================
+        function drugCard(drug) {
+            const inCart = CART[drug.id] || 0;
+            const isFav = FAVORITES.has(drug.id);
+            const hasDiscount = drug.old_price && drug.old_price > drug.price;
+
+            return `
+                <div class="drug-card" onclick="openDrug(${drug.id})">
+                    ${hasDiscount ? `<span class="discount-tag">Chegirma</span>` : ''}
+                    ${drug.rx ? `<span class="rx-tag">Retsept</span>` : ''}
+                    ${drug.image ? `<img class="drug-image" src="${drug.image}" alt="${drug.name}" loading="lazy">` : `<span class="drug-emoji">${drug.emoji || '💊'}</span>`}
+                    <div class="drug-name">${drug.name}</div>
+                    <div class="drug-category">${drug.category}</div>
+                    <div>
+                        <span class="drug-price">${formatPrice(drug.price)}</span>
+                        ${hasDiscount ? `<span class="drug-old-price">${formatPrice(drug.old_price)}</span>` : ''}
+                    </div>
+                    <div class="drug-footer">
+                        <div class="drug-rating">⭐ ${drug.rating || 0} (${drug.reviews_count || 0})</div>
+                        <div class="drug-actions">
+                            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation();toggleFavorite(${drug.id})">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="add-btn" onclick="event.stopPropagation();addToCart(${drug.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    ${inCart > 0 ? `<div class="in-cart-badge">Savatchada: ${inCart} ta</div>` : ''}
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // RENDER: CATALOG
+        // ============================================================
+        let catalogFilter = 'Barchasi';
+        let catalogSearch = '';
+
+        function renderCatalog() {
+            const chips = document.getElementById('categoryChips');
+            chips.innerHTML = CATEGORIES.map(c =>
+                `<span class="px-3 py-1.5 rounded-full text-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text2)] cursor-pointer hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all ${c === catalogFilter ? '!bg-[var(--primary)] !text-white !border-[var(--primary)]' : ''}" onclick="setCatalogFilter('${c}')">${c}</span>`
+            ).join('');
+
+            filterCatalog();
+        }
+
+        function setCatalogFilter(category) {
+            catalogFilter = category;
+            renderCatalog();
+        }
+
+        function filterCatalog() {
+            const search = document.getElementById('catalogSearch').value.toLowerCase();
+            const sort = document.getElementById('catalogSort').value;
+
+            let filtered = DRUGS.filter(d => {
+                const matchCategory = catalogFilter === 'Barchasi' || d.category === catalogFilter;
+                const matchSearch = !search || d.name.toLowerCase().includes(search) || d.category.toLowerCase()
+                .includes(search);
+                return matchCategory && matchSearch;
+            });
+
+            if (sort === 'asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sort === 'desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+            else if (sort === 'rating') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+            const grid = document.getElementById('catalogGrid');
+            if (filtered.length) {
+                grid.innerHTML = filtered.map(d => drugCard(d)).join('');
+            } else {
+                grid.innerHTML = `
+                    <div class="empty-state col-span-full">
+                        <div class="empty-icon">🔍</div>
+                        <div class="empty-title">Topilmadi</div>
+                        <div class="empty-desc">Boshqa so'z bilan qidiring</div>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // RENDER: DETAIL
+        // ============================================================
+        function openDrug(id) {
+            CURRENT_DRUG = id;
+            navigate('detail');
+            renderDetail();
+        }
+
+        function renderDetail() {
+            const drug = getDrug(CURRENT_DRUG);
+            if (!drug) return;
+
+            const isFav = FAVORITES.has(drug.id);
+            const inCart = CART[drug.id] || 1;
+            const hasDiscount = drug.old_price && drug.old_price > drug.price;
+            const stars = '⭐'.repeat(Math.round(drug.rating || 0)) + '☆'.repeat(5 - Math.round(drug.rating || 0));
+
+            document.getElementById('detailContent').innerHTML = `
+                <div class="detail-image">
+                    ${drug.image ? `<img src="${drug.image}" alt="${drug.name}" loading="lazy">` : `<span style="font-size:80px">${drug.emoji || '💊'}</span>`}
+                </div>
+                <div>
+                    <div class="detail-name">${drug.name}</div>
+                    <div class="detail-brand">${drug.maker || 'Noma\'lum'} (${drug.country || 'Noma\'lum'})</div>
+                    <div class="detail-rating">
+                        <span class="stars">${stars}</span>
+                        <span style="font-size:13px;color:var(--text3)"> ${drug.rating || 0} / 5 (${drug.reviews_count || 0} sharh)</span>
+                    </div>
+                    ${drug.rx ? `<div style="background:#fce8e8;color:#991b1b;padding:8px 12px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:12px">⚠️ Bu dori retsept bilan beriladi</div>` : ''}
+                    <div class="detail-price">${formatPrice(drug.price)}</div>
+                    ${hasDiscount ? `<div class="detail-old-price">${formatPrice(drug.old_price)}</div>` : ''}
+                    <div class="detail-actions">
+                        <div class="qty-selector">
+                            <button class="qty-btn" onclick="updateDetailQty(-1)">−</button>
+                            <span class="qty-value" id="detailQty">${inCart}</span>
+                            <button class="qty-btn" onclick="updateDetailQty(1)">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addFromDetail()">
+                            <i class="fas fa-shopping-cart"></i> Savatchaga qo'shish
+                        </button>
+                        <button class="fav-btn ${isFav ? 'active' : ''}" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;font-size:18px" onclick="toggleFavorite(${drug.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="detail-tabs">
+                        <button class="detail-tab active" onclick="switchDetailTab(0, this)">Tavsif</button>
+                        <button class="detail-tab" onclick="switchDetailTab(1, this)">Xususiyatlar</button>
+                        <button class="detail-tab" onclick="switchDetailTab(2, this)">Ishlatish</button>
+                    </div>
+                    <div class="detail-info" id="detailInfo">
+                        <p>${drug.description || 'Ma\'lumot yo\'q'}</p>
+                    </div>
+                </div>
+            `;
+
+            renderReviews();
+        }
+
+        let detailQty = 1;
+
+        function updateDetailQty(delta) {
+            detailQty = Math.max(1, detailQty + delta);
+            const el = document.getElementById('detailQty');
+            if (el) el.textContent = detailQty;
+        }
+
+        function addFromDetail() {
+            const drug = getDrug(CURRENT_DRUG);
+            if (drug) {
+                CART[drug.id] = (CART[drug.id] || 0) + detailQty;
+                saveCart();
+                updateCartBadge();
+                toast(`${drug.name} savatchaga qo'shildi (${detailQty} ta)`);
+                detailQty = 1;
+                const el = document.getElementById('detailQty');
+                if (el) el.textContent = 1;
+            }
+        }
+
+        function switchDetailTab(index, btn) {
+            document.querySelectorAll('.detail-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const drug = getDrug(CURRENT_DRUG);
+            if (!drug) return;
+
+            const tabs = [
+                `<p>${drug.description || 'Ma\'lumot yo\'q'}</p>`,
+                `<table>
+                    <tr><td>Ishlab chiqaruvchi</td><td>${drug.maker || 'Noma\'lum'}</td></tr>
+                    <tr><td>Mamlakat</td><td>${drug.country || 'Noma\'lum'}</td></tr>
+                    <tr><td>Yaroqlilik</td><td>${drug.exp_date || 'Noma\'lum'}</td></tr>
+                    <tr><td>Retsept</td><td>${drug.rx ? 'Ha' : 'Yo\'q'}</td></tr>
+                    <tr><td>Kategoriya</td><td>${drug.category}</td></tr>
+                    <tr><td>Narx</td><td>${formatPrice(drug.price)}</td></tr>
+                </table>`,
+                `<p>Kattalar uchun: 1 tabletka kuniga 3-4 marta.<br><br>Bolalar (6+): shifokor ko'rsatmasiga ko'ra.<br><br>⚠️ Ovqatdan so'ng suvlar bilan qabul qiling. 5 kundan ko'p ichmang.</p>`
+            ];
+
+            document.getElementById('detailInfo').innerHTML = tabs[index] || tabs[0];
+        }
+
+        // ============================================================
+        // REVIEWS
+        // ============================================================
+        function renderReviews() {
+            const container = document.getElementById('detailReviews');
+            const reviews = REVIEWS[CURRENT_DRUG] || [];
+
+            if (!reviews.length) {
+                container.innerHTML = `<div style="color:var(--text3);font-size:13px;padding:8px 0">Hali sharh yo'q. Birinchi bo'ling!</div>`;
+                return;
+            }
+
+            container.innerHTML = reviews.slice(0, 5).map(r => `
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px">
+                    <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
+                        <div style="width:28px;height:28px;border-radius:50%;background:var(--primary-gradient);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">${r.author?.[0] || 'U'}</div>
+                        <div><span style="font-size:13px;font-weight:600">${r.author || 'Foydalanuvchi'}</span> <span style="font-size:11px;color:var(--text3)">${r.date || ''}</span></div>
+                        <div style="margin-left:auto;color:#f59e0b">${'⭐'.repeat(r.rating || 5)}</div>
+                    </div>
+                    <p style="font-size:13px;color:var(--text2)">${r.text || ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function setRating(n) {
+            REVIEW_RATING = n;
+            document.querySelectorAll('#starSelector span').forEach((el, i) => {
+                el.textContent = i < n ? '⭐' : '☆';
+            });
+        }
+
+        function submitReview() {
+            const text = document.getElementById('reviewText').value.trim();
+            if (!text) {
+                toast('Sharh yozing', 'error');
+                return;
+            }
+
+            if (!REVIEWS[CURRENT_DRUG]) REVIEWS[CURRENT_DRUG] = [];
+            REVIEWS[CURRENT_DRUG].unshift({
+                author: CURRENT_USER?.name || 'Siz',
+                rating: REVIEW_RATING,
+                text: text,
+                date: new Date().toLocaleDateString('uz-UZ')
+            });
+
+            localStorage.setItem('green_reviews', JSON.stringify(REVIEWS));
+            document.getElementById('reviewText').value = '';
+            toast('Sharh qo\'shildi ✅');
+            renderReviews();
+        }
+
+        // ============================================================
+        // RENDER: CART
+        // ============================================================
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const items = Object.entries(CART);
+
+            if (!items.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🛒</div>
+                        <div class="empty-title">Savatcha bo'sh</div>
+                        <div class="empty-desc">Dorilar katalogidan tanlang</div>
+                        <button class="empty-btn" onclick="navigate('catalog')">Katalogga o'tish</button>
+                    </div>
+                `;
+                updateCartSummary();
+                return;
+            }
+
+            container.innerHTML = items.map(([id, qty]) => {
+                const drug = getDrug(parseInt(id));
+                if (!drug) return '';
+                const total = drug.price * qty;
+                return `
+                    <div class="cart-item">
+                        ${drug.image ? `<img class="item-image" src="${drug.image}" alt="${drug.name}" loading="lazy">` : `<div class="item-emoji">${drug.emoji || '💊'}</div>`}
+                        <div class="item-info">
+                            <div class="item-name">${drug.name}</div>
+                            <div class="item-sub">${drug.category}</div>
+                        </div>
+                        <div class="item-qty">
+                            <button onclick="updateCartQty(${drug.id}, -1)">−</button>
+                            <span>${qty}</span>
+                            <button onclick="updateCartQty(${drug.id}, 1)">+</button>
+                        </div>
+                        <div class="item-price">${formatPrice(total)}</div>
+                        <button class="remove-btn" onclick="removeFromCart(${drug.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            }).join('');
+
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const { total, discount } = getCartTotal();
+            const delivery = total > 100000 ? 0 : 10000;
+            const count = getCartItemCount();
+
+            document.getElementById('cartCount').textContent = `${Object.keys(CART).length} ta (${count} dona)`;
+            document.getElementById('cartDiscount').textContent = `−${formatPrice(discount)}`;
+            document.getElementById('cartDelivery').textContent = delivery ? formatPrice(delivery) : 'Bepul';
+            document.getElementById('cartTotal').textContent = formatPrice(total - discount + delivery);
+
+            // Update checkout
+            updateCheckoutSummary();
+        }
+
+        // ============================================================
+        // RENDER: CHECKOUT
+        // ============================================================
+        function updateCheckoutSummary() {
+            const { total, discount } = getCartTotal();
+            const speed = parseInt(document.getElementById('checkoutSpeed')?.value || 10000);
+            const delivery = total > 100000 ? 0 : (speed || 0);
+            const finalTotal = total - discount + delivery;
+
+            const container = document.getElementById('checkoutItems');
+            const items = Object.entries(CART);
+
+            if (!items.length) {
+                container.innerHTML = `<div style="color:var(--text3);font-size:13px">Savatcha bo'sh</div>`;
+            } else {
+                container.innerHTML = items.map(([id, qty]) => {
+                    const drug = getDrug(parseInt(id));
+                    if (!drug) return '';
+                    return `<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
+                        <span>${drug.emoji || '💊'} ${drug.name} ×${qty}</span>
+                        <span>${formatPrice(drug.price * qty)}</span>
+                    </div>`;
+                }).join('');
+            }
+
+            document.getElementById('checkoutSubtotal').textContent = formatPrice(total);
+            document.getElementById('checkoutDelivery').textContent = delivery ? formatPrice(delivery) : 'Bepul';
+            document.getElementById('checkoutDiscount').textContent = `−${formatPrice(discount)}`;
+            document.getElementById('checkoutTotal').textContent = formatPrice(finalTotal);
+        }
+
+        function selectDelivery(el, type) {
+            document.querySelectorAll('#deliveryRadio .radio-option').forEach(r => r.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('addressSection').style.display = type === 'delivery' ? 'block' : 'none';
+            updateCheckoutSummary();
+        }
+
+        function selectPayment(el) {
+            document.querySelectorAll('#paymentRadio .radio-option').forEach(r => r.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            if (code === 'GREEN10') {
+                PROMO_APPLIED = true;
+                toast('10% chegirma qo\'llanildi!');
+                renderCart();
+            } else if (code === 'GREEN20') {
+                PROMO_APPLIED = true;
+                toast('20% chegirma qo\'llanildi!');
+                renderCart();
+            } else {
+                toast('Noto\'g\'ri promo kod', 'error');
+            }
+        }
+
+        function placeOrder() {
+            if (!Object.keys(CART).length) {
+                toast('Savatcha bo\'sh', 'error');
+                return;
+            }
+
+            const name = document.getElementById('checkoutName').value.trim();
+            const phone = document.getElementById('checkoutPhone').value.trim();
+
+            if (!name || !phone) {
+                toast('Ism va telefon kiriting', 'error');
+                return;
+            }
+
+            const { total } = getCartTotal();
+            const orderId = '#ORD-' + Date.now().toString().slice(-8);
+
+            ORDERS.unshift({
+                id: orderId,
+                date: new Date().toLocaleDateString('uz-UZ'),
+                drugs: Object.keys(CART).map(id => getDrug(parseInt(id))?.name || '').filter(Boolean).join(', '),
+                status: 'pending',
+                total: total
+            });
+
+            localStorage.setItem('green_orders', JSON.stringify(ORDERS));
+
+            clearCart();
+            toast(`Buyurtma qabul qilindi! ${orderId}`);
+            setTimeout(() => navigate('orders'), 500);
+        }
+
+        // ============================================================
+        // RENDER: PROMO
+        // ============================================================
+        function renderPromo() {
+            const promoDrugs = DRUGS.filter(d => d.old_price);
+            document.getElementById('promoList').innerHTML = promoDrugs.map(d => drugCard(d)).join('');
+        }
+
+        // ============================================================
+        // RENDER: BLOG
+        // ============================================================
+        let blogFilter = 'all';
+
+        function renderBlog(filter = blogFilter) {
+            const chips = document.getElementById('blogChips');
+            const categories = ['all', 'health', 'drugs', 'diet', 'kids'];
+            const labels = ['Barchasi', 'Sog\'liq', 'Dorilar', 'Dieta', 'Bolalar'];
+
+            chips.innerHTML = categories.map((c, i) =>
+                `<span class="px-3 py-1.5 rounded-full text-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text2)] cursor-pointer hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all ${c === filter ? '!bg-[var(--primary)] !text-white !border-[var(--primary)]' : ''}" onclick="setBlogFilter('${c}')">${labels[i]}</span>`
+            ).join('');
+
+            const filtered = filter === 'all' ? BLOGS : BLOGS.filter(b => b.category === filter);
+            const grid = document.getElementById('blogGrid');
+
+            if (filtered.length) {
+                grid.innerHTML = filtered.map(b => `
+                    <div class="blog-card" onclick="toast('Blog: ${b.title.slice(0,40)}...')">
+                        <div class="blog-image">${b.emoji || '📄'}</div>
+                        <div class="blog-body">
+                            <span class="blog-tag">${b.tag || b.category}</span>
+                            <div class="blog-title">${b.title}</div>
+                            <div class="blog-excerpt">${b.excerpt || ''}</div>
+                            <div class="blog-meta">📅 ${b.date || ''} · ⏱️ ${b.read_time || ''}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                grid.innerHTML = `
+                    <div class="empty-state col-span-full">
+                        <div class="empty-icon">📄</div>
+                        <div class="empty-title">Bloglar topilmadi</div>
+                    </div>
+                `;
+            }
+        }
+
+        function setBlogFilter(filter) {
+            blogFilter = filter;
+            renderBlog();
+        }
+
+        // ============================================================
+        // RENDER: BRANCHES
+        // ============================================================
+        function renderBranches() {
+            const grid = document.getElementById('branchGrid');
+            grid.innerHTML = BRANCHES.map(b => `
+                <div class="branch-card">
+                    <span class="branch-status ${b.open ? 'open' : 'closed'}">${b.open ? '✅ Ochiq' : '❌ Yopiq'}</span>
+                    <div class="branch-name">📍 ${b.name}</div>
+                    <div class="branch-info">
+                        📌 ${b.address}<br>
+                        📞 ${b.phone || 'Noma\'lum'}<br>
+                        🕐 ${b.hours || 'Noma\'lum'}
+                    </div>
+                    <button class="branch-map-btn" onclick="openMap(${b.lat || 41.3}, ${b.lng || 69.28}, '${b.name}')">
+                        🗺️ Xaritada ko'rish
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openMap(lat, lng, name) {
+            window.open(`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}&zoom=15`, '_blank');
+            toast(`${name} xaritada ochilmoqda`);
+        }
+
+        // ============================================================
+        // RENDER: ORDERS
+        // ============================================================
+        function renderOrders() {
+            const container = document.getElementById('ordersList');
+
+            if (!ORDERS.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <div class="empty-title">Buyurtmalar yo'q</div>
+                        <button class="empty-btn" onclick="navigate('catalog')">Xarid qilish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const statusMap = {
+                'pending': ['🟡', 'Kutilmoqda', 'text-yellow-600 bg-yellow-50'],
+                'processing': ['🔵', 'Tayyorlanmoqda', 'text-blue-600 bg-blue-50'],
+                'shipped': ['📦', 'Yo\'lda', 'text-purple-600 bg-purple-50'],
+                'delivered': ['✅', 'Yetkazildi', 'text-green-600 bg-green-50'],
+                'cancelled': ['❌', 'Bekor qilindi', 'text-red-600 bg-red-50']
+            };
+
+            container.innerHTML = ORDERS.map(o => {
+                const st = statusMap[o.status] || statusMap['pending'];
+                return `
+                    <div class="flex items-center justify-between p-4 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] hover:border-[var(--primary)] transition-all cursor-pointer mb-2">
+                        <div>
+                            <div class="font-bold">${o.id}</div>
+                            <div class="text-sm text-[var(--text2)]">📅 ${o.date}</div>
+                            <div class="text-sm text-[var(--text3)]">${o.drugs || ''}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold ${st[2]}">${st[0]} ${st[1]}</span>
+                            <div class="text-lg font-bold text-[var(--primary)] mt-1">${formatPrice(o.total)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // RENDER: FAVORITES
+        // ============================================================
+        function renderFavorites() {
+            const container = document.getElementById('favoritesGrid');
+            const favs = DRUGS.filter(d => FAVORITES.has(d.id));
+
+            if (!favs.length) {
+                container.innerHTML = `
+                    <div class="empty-state col-span-full">
+                        <div class="empty-icon">❤️</div>
+                        <div class="empty-title">Sevimlilar bo'sh</div>
+                        <div class="empty-desc">Yoqtirgan dorilaringizni qo'shing</div>
+                        <button class="empty-btn" onclick="navigate('catalog')">Katalogga o'tish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = favs.map(d => drugCard(d)).join('');
+        }
+
+        // ============================================================
+        // RENDER: REMINDERS
+        // ============================================================
+        function renderReminders() {
+            const container = document.getElementById('reminderList');
+
+            if (!REMINDERS.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⏰</div>
+                        <div class="empty-title">Eslatmalar yo'q</div>
+                        <div class="empty-desc">Dori ichish vaqti uchun eslatma qo'shing</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = REMINDERS.map(r => `
+                <div class="flex items-center gap-3 p-3 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] mb-2">
+                    <span class="text-2xl">${r.emoji || '💊'}</span>
+                    <div class="flex-1">
+                        <div class="font-semibold">${r.name} — ${r.dose || '1 ta'}</div>
+                        <div class="text-sm text-[var(--text3)]">⏰ ${r.time || '08:00'} · 📅 ${r.days || '7 kun'}</div>
+                    </div>
+                    <button class="w-11 h-6 rounded-full ${r.active ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'} transition-all relative flex-shrink-0" onclick="toggleReminder(${r.id})">
+                        <span class="absolute top-0.5 w-5 h-5 bg-white rounded-full transition-all ${r.active ? 'right-0.5' : 'left-0.5'} shadow"></span>
+                    </button>
+                    <button class="text-red-400 hover:text-red-600 transition-all p-1" onclick="deleteReminder(${r.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addReminder() {
+            const name = document.getElementById('reminderName').value.trim();
+            if (!name) {
+                toast('Dori nomi kiriting', 'error');
+                return;
+            }
+
+            REMINDERS.push({
+                id: Date.now(),
+                name: name,
+                dose: document.getElementById('reminderDose').value || '1 ta',
+                time: document.getElementById('reminderTime').value || '08:00',
+                days: document.getElementById('reminderDays').value || '7 kun',
+                active: true,
+                emoji: ['💊', '💉', '☀️', '🐟', '💜', '🍊'][Math.floor(Math.random() * 6)]
+            });
+
+            localStorage.setItem('green_rems', JSON.stringify(REMINDERS));
+            document.getElementById('reminderName').value = '';
+            document.getElementById('reminderDose').value = '';
+            toast('Eslatma qo\'shildi ✅');
+            renderReminders();
+        }
+
+        function toggleReminder(id) {
+            const rem = REMINDERS.find(r => r.id === id);
+            if (rem) {
+                rem.active = !rem.active;
+                localStorage.setItem('green_rems', JSON.stringify(REMINDERS));
+                renderReminders();
+                toast(rem.active ? 'Eslatma yoqildi' : 'Eslatma o\'chirildi');
+            }
+        }
+
+        function deleteReminder(id) {
+            REMINDERS = REMINDERS.filter(r => r.id !== id);
+            localStorage.setItem('green_rems', JSON.stringify(REMINDERS));
+            renderReminders();
+            toast('Eslatma o\'chirildi');
+        }
+
+        // ============================================================
+        // RENDER: USER PANEL
+        // ============================================================
+        function switchUserTab(tab, btn) {
+            document.querySelectorAll('.user-menu-item').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const container = document.getElementById('userContent');
+            const tabs = {
+                orders: () => {
+                    if (!ORDERS.length) {
+                        return `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Buyurtmalar yo'q</div><button class="empty-btn" onclick="navigate('catalog')">Xarid qilish</button></div>`;
+                    }
+                    return ORDERS.map(o => {
+                        const st = {
+                            'pending': '🟡 Kutilmoqda',
+                            'processing': '🔵 Tayyorlanmoqda',
+                            'shipped': '📦 Yo\'lda',
+                            'delivered': '✅ Yetkazildi',
+                            'cancelled': '❌ Bekor qilindi'
+                        } [o.status] || '🟡 Kutilmoqda';
+                        return `<div class="flex items-center justify-between p-3 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] mb-2">
+                            <div><div class="font-bold">${o.id}</div><div class="text-sm text-[var(--text3)]">📅 ${o.date}</div><div class="text-sm text-[var(--text2)]">${o.drugs || ''}</div></div>
+                            <div class="text-right"><div class="text-sm">${st}</div><div class="font-bold text-[var(--primary)]">${formatPrice(o.total)}</div></div>
+                        </div>`;
+                    }).join('');
+                },
+                favorites: () => {
+                    const favs = DRUGS.filter(d => FAVORITES.has(d.id));
+                    if (!favs.length) return `<div class="empty-state"><div class="empty-icon">❤️</div><div class="empty-title">Sevimlilar bo'sh</div><button class="empty-btn" onclick="navigate('catalog')">Katalogga o'tish</button></div>`;
+                    return `<div class="drug-grid">${favs.map(d => drugCard(d)).join('')}</div>`;
+                },
+                profile: () => `
+                    <div class="form-section">
+                        <div class="section-title">⚙️ Profil sozlamalari</div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Ism</label><input value="${CURRENT_USER?.name || 'Alisher'}"></div>
+                            <div class="form-group"><label>Familiya</label><input value="${CURRENT_USER?.surname || 'Karimov'}"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Telefon</label><input value="${CURRENT_USER?.phone || '+998901234567'}"></div>
+                            <div class="form-group"><label>Email</label><input value="${CURRENT_USER?.email || 'alisher@gmail.com'}"></div>
+                        </div>
+                        <button class="mt-3 px-6 py-2.5 bg-[var(--primary-gradient)] text-white rounded-[var(--radius-sm)] font-semibold text-sm hover:scale-105 transition-all" onclick="toast('Profil saqlandi ✅')">Saqlash</button>
+                    </div>
+                `,
+                addresses: () => `
+                    <div class="form-section">
+                        <div class="section-title">📍 Manzillarim</div>
+                        <div class="p-3 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] mb-2 flex justify-between items-center">
+                            <div><div class="font-semibold">Uy</div><div class="text-sm text-[var(--text3)]">Chilonzor tumani, 12-uy</div></div>
+                            <span class="text-xs font-bold text-[var(--primary)] bg-[var(--primary-light)] px-3 py-1 rounded-full">Asosiy</span>
+                        </div>
+                        <button class="w-full py-3 border border-dashed border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text3)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all cursor-pointer" onclick="toast('Yangi manzil qo\'shilmoqda')">+ Yangi manzil qo'shish</button>
+                    </div>
+                `,
+                reminders: () => `
+                    <div class="section-title mb-3">⏰ Eslatmalar</div>
+                    ${REMINDERS.map(r => `
+                        <div class="flex items-center gap-3 p-3 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)] mb-2">
+                            <span class="text-2xl">${r.emoji || '💊'}</span>
+                            <div class="flex-1"><div class="font-semibold">${r.name} — ${r.dose || '1 ta'}</div><div class="text-sm text-[var(--text3)]">⏰ ${r.time || '08:00'} · 📅 ${r.days || '7 kun'}</div></div>
+                            <button class="w-11 h-6 rounded-full ${r.active ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'} transition-all relative flex-shrink-0" onclick="toggleReminder(${r.id})">
+                                <span class="absolute top-0.5 w-5 h-5 bg-white rounded-full transition-all ${r.active ? 'right-0.5' : 'left-0.5'} shadow"></span>
+                            </button>
+                        </div>
+                    `).join('')}
+                    <button class="w-full py-3 border border-dashed border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text3)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all cursor-pointer" onclick="navigate('reminder')">+ Yangi eslatma qo'shish</button>
+                `
+            };
+
+            container.innerHTML = (tabs[tab] || tabs.orders)();
+        }
+
+        // ============================================================
+        // RENDER: ADMIN
+        // ============================================================
+        function renderAdmin() {
+            const stats = [
+                { icon: '📦', label: 'Bugungi buyurtmalar', value: '1,247', change: '↑ 12%', up: true },
+                { icon: '👤', label: 'Foydalanuvchilar', value: '8,432', change: '↑ 5%', up: true },
+                { icon: '💰', label: 'Oylik daromad', value: '124M', change: '↑ 18%', up: true },
+                { icon: '💊', label: 'Dori turlari', value: '2,543', change: '+12 yangi', up: true }
+            ];
+
+            document.getElementById('adminStats').innerHTML = stats.map(s => `
+                <div class="admin-stat">
+                    <div class="admin-stat-icon">${s.icon}</div>
+                    <div class="admin-stat-number">${s.value}</div>
+                    <div class="admin-stat-label">${s.label}</div>
+                    <div class="admin-stat-change ${s.up ? 'up' : 'down'}">${s.change}</div>
+                </div>
+            `).join('');
+
+            switchAdminTab('orders', document.querySelector('.admin-tab.active'));
+        }
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const container = document.getElementById('adminContent');
+            const tabs = {
+                orders: () => {
+                    const statusMap = {
+                        'pending': ['🟡', 'Kutilmoqda'],
+                        'processing': ['🔵', 'Tayyorlanmoqda'],
+                        'shipped': ['📦', 'Yo\'lda'],
+                        'delivered': ['✅', 'Yetkazildi'],
+                        'cancelled': ['❌', 'Bekor qilindi']
+                    };
+                    const demoOrders = [
+                        { id: '#20245', user: 'Alisher K.', cnt: '3 ta', status: 'shipped', total: 45000,
+                        time: '14:32' },
+                        { id: '#20244', user: 'Malika T.', cnt: '5 ta', status: 'delivered', total: 78500,
+                            time: '13:15' },
+                        { id: '#20243', user: 'Sherzod R.', cnt: '2 ta', status: 'processing', total: 32000,
+                            time: '11:48' },
+                        { id: '#20242', user: 'Nodira B.', cnt: '7 ta', status: 'delivered', total: 125000,
+                            time: '10:20' },
+                        { id: '#20241', user: 'Zulfiya U.', cnt: '1 ta', status: 'cancelled', total: 8500,
+                        time: '09:05' }
+                    ];
+                    return `
+                        <div class="admin-table">
+                            <div class="table-header" style="grid-template-columns:2fr 1fr 1.5fr 1.5fr 1.5fr">
+                                <span>Buyurtma / Mijoz</span><span>Soni</span><span>Holat</span><span>Summa</span><span>Vaqt</span>
+                            </div>
+                            ${demoOrders.map(o => {
+                                const st = statusMap[o.status] || ['🟡', 'Kutilmoqda'];
+                                return `<div class="table-row" style="grid-template-columns:2fr 1fr 1.5fr 1.5fr 1.5fr">
+                                    <div><div class="font-bold">${o.id}</div><div class="text-sm text-[var(--text3)]">${o.user}</div></div>
+                                    <span>${o.cnt}</span>
+                                    <span>${st[0]} ${st[1]}</span>
+                                    <span class="font-bold text-[var(--primary)]">${formatPrice(o.total)}</span>
+                                    <span class="text-sm text-[var(--text3)]">${o.time}</span>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    `;
+                },
+                drugs: () => `
+                    <div class="flex justify-end mb-3">
+                        <button class="px-4 py-2 bg-[var(--primary-gradient)] text-white rounded-[var(--radius-sm)] font-semibold text-sm hover:scale-105 transition-all" onclick="toast('Yangi dori qo\'shish formi')"><i class="fas fa-plus"></i> Yangi dori</button>
+                    </div>
+                    <div class="admin-table">
+                        <div class="table-header" style="grid-template-columns:2fr 1.5fr 1fr 1fr 1.5fr">
+                            <span>Dori nomi</span><span>Kategoriya</span><span>Narx</span><span>Mavjud</span><span>Amal</span>
+                        </div>
+                        ${DRUGS.slice(0, 8).map(d => `
+                            <div class="table-row" style="grid-template-columns:2fr 1.5fr 1fr 1fr 1.5fr">
+                                <div class="flex items-center gap-2"><span class="text-xl">${d.emoji || '💊'}</span><span class="font-semibold">${d.name}</span></div>
+                                <span class="text-sm text-[var(--text3)]">${d.category}</span>
+                                <span class="font-bold text-[var(--primary)]">${formatPrice(d.price)}</span>
+                                <span class="text-green-600">${d.stock > 0 ? '✅ Bor' : '❌ Yo\'q'}</span>
+                                <div class="flex gap-2">
+                                    <button class="px-2 py-1 text-sm border border-[var(--border)] rounded cursor-pointer hover:border-[var(--primary)] transition-all" onclick="toast('Tahrirlash')">✏️</button>
+                                    <button class="px-2 py-1 text-sm border border-red-200 text-red-500 rounded cursor-pointer hover:bg-red-50 transition-all" onclick="toast('O\'chirildi','error')">🗑️</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `,
+                users: () => {
+                    const users = [
+                        { name: 'Alisher Karimov', email: 'alisher@gmail.com', orders: 24, joined: 'Jan 2024',
+                            active: true },
+                        { name: 'Malika Toshmatova', email: 'malika@gmail.com', orders: 8, joined: 'Mar 2024',
+                            active: true },
+                        { name: 'Sherzod Rahimov', email: 'sherzod@gmail.com', orders: 45, joined: 'Nov 2023',
+                            active: true },
+                        { name: 'Nodira Boymurodova', email: 'nodira@gmail.com', orders: 3, joined: 'Jun 2025',
+                            active: false }
+                    ];
+                    return `
+                        <div class="admin-table">
+                            <div class="table-header" style="grid-template-columns:2fr 2fr 1fr 1fr 1.5fr">
+                                <span>Foydalanuvchi</span><span>Email</span><span>Buyurtmalar</span><span>Status</span><span>Amal</span>
+                            </div>
+                            ${users.map(u => `
+                                <div class="table-row" style="grid-template-columns:2fr 2fr 1fr 1fr 1.5fr">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 rounded-full bg-[var(--primary-gradient)] text-white flex items-center justify-center text-sm font-bold">${u.name[0]}</div>
+                                        <div><div class="font-semibold">${u.name}</div><div class="text-sm text-[var(--text3)]">${u.joined}</div></div>
+                                    </div>
+                                    <span class="text-sm text-[var(--text2)]">${u.email}</span>
+                                    <span class="font-bold">${u.orders} ta</span>
+                                    <span class="${u.active ? 'text-green-600' : 'text-red-500'}">${u.active ? '✅ Faol' : '❌ Nofaol'}</span>
+                                    <button class="px-3 py-1 text-sm border border-[var(--border)] rounded cursor-pointer hover:border-[var(--primary)] transition-all" onclick="toast('${u.name} profili')">Ko'rish</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                },
+                stats: () => `
+                    <div class="admin-grid">
+                        <div class="admin-stat"><div class="admin-stat-icon">📦</div><div class="admin-stat-number">1,247</div><div class="admin-stat-label">Bugungi buyurtmalar</div><div class="admin-stat-change up">↑ 12%</div></div>
+                        <div class="admin-stat"><div class="admin-stat-icon">💰</div><div class="admin-stat-number">24.5M</div><div class="admin-stat-label">Bugungi daromad</div><div class="admin-stat-change up">↑ 8%</div></div>
+                        <div class="admin-stat"><div class="admin-stat-icon">🚀</div><div class="admin-stat-number">28 min</div><div class="admin-stat-label">O'rtacha yetkazish</div><div class="admin-stat-change up">↑ Yaxshilandi</div></div>
+                        <div class="admin-stat"><div class="admin-stat-icon">⭐</div><div class="admin-stat-number">4.7</div><div class="admin-stat-label">O'rtacha reyting</div><div class="admin-stat-change up">↑ 0.1</div></div>
+                    </div>
+                    <div class="p-4 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)]">
+                        <div class="section-title mb-3">📊 Eng ko'p sotilgan dorilar</div>
+                        ${DRUGS.slice(0, 5).map((d, i) => `
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-lg w-6 text-center">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]}</span>
+                                <span class="text-xl">${d.emoji || '💊'}</span>
+                                <span class="flex-1 text-sm">${d.name}</span>
+                                <div class="w-24 h-1.5 bg-[var(--surface2)] rounded-full overflow-hidden">
+                                    <div class="h-full bg-[var(--primary)] rounded-full" style="width:${100 - i * 14}%"></div>
+                                </div>
+                                <span class="text-sm text-[var(--text3)]">${118 - i * 17} ta</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `
+            };
+
+            container.innerHTML = (tabs[tab] || tabs.orders)();
+        }
+
+        // ============================================================
+        // RENDER: HERO SEARCH
+        // ============================================================
+        function handleHeroSearch() {
+            const query = document.getElementById('heroSearch').value.trim();
+            const results = document.getElementById('heroResults');
+
+            if (!query) {
+                results.classList.add('hidden');
+                return;
+            }
+
+            const found = DRUGS.filter(d =>
+                d.name.toLowerCase().includes(query.toLowerCase()) ||
+                d.category.toLowerCase().includes(query.toLowerCase())
+            ).slice(0, 5);
+
+            if (!found.length) {
+                results.innerHTML = `<div class="search-result">Topilmadi</div>`;
+                results.classList.remove('hidden');
+                return;
+            }
+
+            results.innerHTML = found.map(d => `
+                <div class="search-result" onclick="openDrug(${d.id})">
+                    <span class="text-2xl">${d.emoji || '💊'}</span>
+                    <div class="flex-1"><div class="font-semibold text-sm">${d.name}</div><div class="text-xs text-[var(--text3)]">${d.category}</div></div>
+                    <div class="font-bold text-[var(--primary)] text-sm">${formatPrice(d.price)}</div>
+                </div>
+            `).join('');
+
+            results.classList.remove('hidden');
+        }
+
+        function searchDrugs() {
+            const query = document.getElementById('heroSearch').value.trim();
+            if (query) {
+                document.getElementById('catalogSearch').value = query;
+                navigate('catalog');
+                filterCatalog();
+            }
+        }
+
+        // ============================================================
+        // CHAT
+        // ============================================================
+        const AI_KNOWLEDGE = {
+            'bosh og\'rig\'i': "💊 Bosh og'rig'i uchun:\n• Paratsetamol 500mg — 4,500 so'm (eng xavfsiz)\n• Ibuprofen 400mg — 6,200 so'm\n\n⚠️ 3 kundan ko'p davom etsa shifokorga boring!",
+            'harorat': "🌡️ Harorat tushirish:\n• 37-38°C: suv iching, dam oling\n• 38°C+: Paratsetamol yoki Ibuprofen\n• 39.5°C+: Tez tibbiy yordam chaqiring!",
+            'filial': "📍 Eng yaqin filiallar:\n• Chilonzor — Bunyodkor 12A (08:00–22:00)\n• Yunusobod — Amir Temur 45 (08:00–22:00)\n• Shayxontohur — Hamza 56A (24 soat)",
+            'paratsetamol': "💊 Paratsetamol narxi:\n• 500mg (10 ta) — 4,500 so'm\n• 500mg (20 ta) — 8,200 so'm",
+            'vitamin': "☀️ Vitaminlar narxi:\n• D3 1000IU — 22,000 so'm\n• Vitamin C 500mg — 9,500 so'm\n• Omega-3 — 35,000 so'm\n• Magne B6 — 32,000 so'm",
+            'allergiya': "🟠 Allergiya uchun:\n• Suprastin 25mg — 6,500 so'm\n• Kuniga 1-3 mahal shifokor ko'rsatmasiga ko'ra!",
+            'og\'riq': "💊 Og'riq uchun:\n• Bosh → Paratsetamol 500mg\n• Mushak → Ibuprofen 400mg\n• Qorin → No-spa 40mg",
+            'antibiotik': "⚠️ Antibiotiklarni faqat shifokor yozishi kerak!\n• Amoksiklav 625mg — 45,000 so'm (retsept bilan)",
+            'yurak': "❤️ Yurak sog'lig'i uchun:\n• Omega-3 — 35,000 so'm\n• Magne B6 — 32,000 so'm",
+            'uyqu': "😴 Uyqu uchun:\n• Melatonin — 15,000 so'm\n• Valeriana ekstrakti — 12,000 so'm"
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messages = document.getElementById('chatMessages');
+
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = `${text}<span class="msg-time">${new Date().toLocaleTimeString()}</span>`;
+            messages.appendChild(userMsg);
+
+            input.value = '';
+
+            // Typing indicator
+            const typing = document.createElement('div');
+            typing.className = 'chat-message bot';
+            typing.innerHTML = '<span>...</span>';
+            messages.appendChild(typing);
+            messages.scrollTop = messages.scrollHeight;
+
+            // Get response
+            setTimeout(() => {
+                typing.remove();
+
+                const lower = text.toLowerCase();
+                let response = "Kechirasiz, bu savolga javob topa olmadim. Iltimos, boshqa so'z bilan qayta yozing. 🏥";
+
+                for (const [key, value] of Object.entries(AI_KNOWLEDGE)) {
+                    if (lower.includes(key)) {
+                        response = value;
+                        break;
+                    }
+                }
+
+                // Search in drugs
+                if (response === "Kechirasiz, bu savolga javob topa olmadim. Iltimos, boshqa so'z bilan qayta yozing. 🏥") {
+                    const found = DRUGS.filter(d =>
+                        d.name.toLowerCase().includes(lower) ||
+                        d.category.toLowerCase().includes(lower)
+                    ).slice(0, 3);
+
+                    if (found.length) {
+                        response = "🔍 Topilgan dorilar:\n\n";
+                        found.forEach(d => {
+                            response += `${d.emoji || '💊'} ${d.name} — ${formatPrice(d.price)}\n📂 ${d.category}\n\n`;
+                        });
+                    }
+                }
+
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                botMsg.innerHTML = `${response.replace(/\n/g, '<br>')}<span class="msg-time">${new Date().toLocaleTimeString()}</span>`;
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 600);
+        }
+
+        function sendQuickMessage(text) {
+            document.getElementById('chatInput').value = text;
+            sendChatMessage();
+        }
+
+        // ============================================================
+        // TIMER
+        // ============================================================
+        function startTimer() {
+            setInterval(() => {
+                TIMER_S--;
+                if (TIMER_S < 0) { TIMER_S = 59;
+                    TIMER_M--; }
+                if (TIMER_M < 0) { TIMER_M = 59;
+                    TIMER_H--; }
+                if (TIMER_H < 0) { TIMER_H = 2;
+                    TIMER_M = 59;
+                    TIMER_S = 59; }
+
+                document.getElementById('timerH').textContent = String(TIMER_H).padStart(2, '0');
+                document.getElementById('timerM').textContent = String(TIMER_M).padStart(2, '0');
+                document.getElementById('timerS').textContent = String(TIMER_S).padStart(2, '0');
+            }, 1000);
+        }
+
+        // ============================================================
+        // AUTH
+        // ============================================================
+        function checkAuth() {
+            const user = localStorage.getItem('green_user');
+            if (user) {
+                CURRENT_USER = JSON.parse(user);
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                toast('Email va parol kiriting', 'error');
+                return;
+            }
+
+            // Demo login
+            if (email === 'alisher@gmail.com' && password === '12345678') {
+                CURRENT_USER = { id: 1, name: 'Alisher', surname: 'Karimov', email: 'alisher@gmail.com',
+                    phone: '+998901234567', role: 'admin' };
+                localStorage.setItem('green_user', JSON.stringify(CURRENT_USER));
+                toast('Xush kelibsiz, Alisher! ✅');
+                navigate('home');
+                renderUserPanel();
+            } else {
+                toast('Email yoki parol xato', 'error');
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('registerName').value.trim();
+            const surname = document.getElementById('registerSurname').value.trim();
+            const phone = document.getElementById('registerPhone').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const password2 = document.getElementById('registerPassword2').value;
+
+            if (!name || !surname || !phone || !email || !password) {
+                toast('Barcha maydonlarni to\'ldiring', 'error');
+                return;
+            }
+
+            if (password !== password2) {
+                toast('Parollar mos kelmadi', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                toast('Parol kamida 8 belgi bo\'lishi kerak', 'error');
+                return;
+            }
+
+            CURRENT_USER = { id: Date.now(), name, surname, phone, email, role: 'user' };
+            localStorage.setItem('green_user', JSON.stringify(CURRENT_USER));
+            toast('Ro\'yxatdan o\'tdingiz! Xush kelibsiz ✅');
+            navigate('home');
+            renderUserPanel();
+        }
+
+        function logout() {
+            CURRENT_USER = null;
+            localStorage.removeItem('green_user');
+            toast('Chiqish amalga oshirildi');
+            navigate('home');
+        }
+
+        function renderUserPanel() {
+            if (!CURRENT_USER) {
+                document.querySelector('.user-avatar').textContent = '?';
+                document.querySelector('.user-name').textContent = 'Mehmon';
+                document.querySelector('.user-email').textContent = 'Tizimga kiring';
+                return;
+            }
+
+            const initials = (CURRENT_USER.name[0] || '') + (CURRENT_USER.surname[0] || '');
+            document.querySelector('.user-avatar').textContent = initials || 'U';
+            document.querySelector('.user-name').textContent = `${CURRENT_USER.name} ${CURRENT_USER.surname}`;
+            document.querySelector('.user-email').textContent = CURRENT_USER.email;
+        }
+
+        // ============================================================
+        // CONTACT
+        // ============================================================
+        function sendContact() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !message) {
+                toast('Barcha maydonlarni to\'ldiring', 'error');
+                return;
+            }
+
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+
+            toast('Xabar yuborildi! Tez orada javob beramiz ✅');
+        }
+
+        // ============================================================
+        // KEYBOARD SHORTCUTS
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            // ESC to close mobile menu
+            if (e.key === 'Escape') closeMobileMenu();
+
+            // Ctrl+K to search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('heroSearch').focus();
+            }
+        });
+
+        // ============================================================
+        // INIT CALLS
+        // ============================================================
+        // Load theme
+        const savedTheme = localStorage.getItem('green_theme');
+        if (savedTheme === 'dark') {
+            IS_DARK = true;
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+
+        // Render user panel
+        renderUserPanel();
+
+        console.log('💚 GREEN PHARMA loaded successfully!');
+        console.log(`📦 ${DRUGS.length} drugs loaded`);
+        console.log(`👤 ${CURRENT_USER ? CURRENT_USER.name : 'Not logged in'}`);
+        console.log(`🛒 ${getCartItemCount()} items in cart`);
+        console.log(`❤️ ${FAVORITES.size} favorites`);
+    </script>
+</body>
+</html>
